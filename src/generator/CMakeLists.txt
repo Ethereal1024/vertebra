@@ -18,4 +18,4 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 target_link_libraries(${PROJECT_NAME} PUBLIC
 )
 
-add_library(vtb::generator ALIAS ${PROJECT_NAME})
+add_library(vtb::${PROJECT_NAME} ALIAS ${PROJECT_NAME})

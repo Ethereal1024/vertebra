@@ -17,4 +17,4 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
   vtb::math
 )
 
-add_library(vtb::control ALIAS ${PROJECT_NAME})
+add_library(vtb::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
