@@ -2,6 +2,13 @@
 
 #include <cmath>
 
+#ifdef PI
+#undef PI
+#endif
+#ifdef EPSILON
+#undef EPSILON
+#endif
+
 namespace vtb {
 
 constexpr float PI = 3.14159265358979323846f;
