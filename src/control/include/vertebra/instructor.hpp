@@ -1,5 +1,4 @@
-#ifndef VTB_CONTROLLER
-#define VTB_CONTROLLER
+#pragma once
 
 #include <utility>
 #include <vector>
@@ -97,5 +96,3 @@ private:
 
 #define VTB_DIFF_LINEAR vtb::Instructor::linear_diff
 #define VTB_DIFF_ANGULAR vtb::Instructor::angular_diff
-
-#endif

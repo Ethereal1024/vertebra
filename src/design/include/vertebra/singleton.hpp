@@ -1,5 +1,4 @@
-#ifndef VTB_SINGLETON
-#define VTB_SINGLETON
+#pragma once
 
 namespace vtb
 {
@@ -24,5 +23,3 @@ protected:
 };
 
 }  // namespace vtb
-
-#endif

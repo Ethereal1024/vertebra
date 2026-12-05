@@ -1,5 +1,4 @@
-#ifndef VTB_CYCLE_GENERATOR
-#define VTB_CYCLE_GENERATOR
+#pragma once
 
 #include "generator.hpp"
 
@@ -24,5 +23,3 @@ private:
 };
 
 }  // namespace vtb
-
-#endif

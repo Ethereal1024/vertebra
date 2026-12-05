@@ -1,5 +1,4 @@
-#ifndef VTB_HEADER
-#define VTB_HEADER
+#pragma once
 
 #include <cstring>
 
@@ -20,5 +19,3 @@ private:
   size_t counter_ = 0;
 };
 }  // namespace vtb
-
-#endif

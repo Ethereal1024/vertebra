@@ -1,5 +1,4 @@
-#ifndef VTB_SQUARE_WAVE_GENERATOR
-#define VTB_SQUARE_WAVE_GENERATOR
+#pragma once
 
 #include "cycle_generator.hpp"
 
@@ -14,5 +13,3 @@ public:
 };
 
 }  // namespace vtb
-
-#endif

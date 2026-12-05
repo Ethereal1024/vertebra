@@ -1,5 +1,4 @@
-#ifndef VTB_PID
-#define VTB_PID
+#pragma once
 
 #include <cmath>
 #include <utility>
@@ -91,5 +90,3 @@ private:
 
 #define VTB_PID_POST_LIMIT(lim) \
   [](float var) -> float { return vtb::clamp(var, -std::abs(lim), std::abs(lim)); }
-
-#endif
