@@ -1,3 +1,5 @@
+#pragma once
+
 #include "vertebra/cycle_generator.hpp"
 #include "vertebra/generator.hpp"
 #include "vertebra/instructor.hpp"
