@@ -12,6 +12,7 @@ add_subdirectory(src/math)
 
 add_library(${PROJECT_NAME} STATIC
   src/vertebra.cpp
+  src/geometry/include/vertebra/vector_base.hpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
