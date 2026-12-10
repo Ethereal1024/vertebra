@@ -63,7 +63,7 @@ VTB_VEC_BROADCAST_OPT(vec_xor, ^)
 #undef VTB_VEC_BROADCAST_OPT
 
 template <typename T, size_t SIZE>
-VTB_WEAK T sum(const T * pa)
+VTB_WEAK T vec_sum(const T * pa)
 {
   T v{};
   for (size_t i = 0; i < SIZE; ++i) v += pa[i];
@@ -71,7 +71,7 @@ VTB_WEAK T sum(const T * pa)
 }
 
 template <typename T, size_t SIZE>
-VTB_WEAK T dot(const T * pa, const T * pb)
+VTB_WEAK T vec_dot(const T * pa, const T * pb)
 {
   T v{};
   for (size_t i = 0; i < SIZE; ++i) v += pa[i] * pb[i];
@@ -79,19 +79,19 @@ VTB_WEAK T dot(const T * pa, const T * pb)
 }
 
 template <typename T, size_t SIZE>
-VTB_WEAK void clamp(const T * pa, T * pr, T lo, T hi)
+VTB_WEAK void vec_clamp(const T * pa, T * pr, T lo, T hi)
 {
   apply_element_wise<T>(pa, pr, [lo, hi](T p) { return clamp(p, lo, hi); });
 }
 
 template <typename T, size_t SIZE>
-VTB_WEAK void abs(const T * pa, T * pr)
+VTB_WEAK void vec_abs(const T * pa, T * pr)
 {
   apply_element_wise<T>(pa, pr, [](T p) { return abs(p); });
 }
 
 template <typename T, size_t SIZE>
-VTB_WEAK T max(const T * pa)
+VTB_WEAK T vec_max(const T * pa)
 {
   T m = p[0];
   for (size_t i = 1; i < SIZE; ++i)
@@ -100,7 +100,7 @@ VTB_WEAK T max(const T * pa)
 }
 
 template <typename T, size_t SIZE>
-VTB_WEAK T min(const T * pa)
+VTB_WEAK T vec_min(const T * pa)
 {
   T m = p[0];
   for (size_t i = 1; i < SIZE; ++i)
@@ -109,7 +109,7 @@ VTB_WEAK T min(const T * pa)
 }
 
 template <typename T, size_t SIZE>
-VTB_WEAK T median(const T * pa)
+VTB_WEAK T vec_median(const T * pa)
 {
   T cp[SIZE];
   size_t mid = SIZE / 2;
@@ -121,9 +121,27 @@ VTB_WEAK T median(const T * pa)
 }
 
 template <typename T, size_t SIZE>
-VTB_WEAK T mean(const T * pa)
+VTB_WEAK T vec_mean(const T * pa)
 {
   return sum<T, SIZE>(pa) / SIZE;
+}
+
+template <typename T, size_t SIZE>
+VTB_WEAK T vec_norm(const T *pa)
+{
+  return dot<T, SIZE>(pa, pa);
+}
+
+template <typename T, size_t SIZE>
+VTB_WEAK T vec_sse(const T *pa, const T * pb)
+{
+  return norm<T, SIZE>(vec_sub<T, SIZE>(pa, pb));
+}
+
+template <typename T, size_t SIZE>
+VTB_WEAK T vec_mse(const T *pa, const T * pb)
+{
+  return sse<T, SIZE>(pa, pb) / SIZE;
 }
 
 template <typename T, size_t SIZE>
