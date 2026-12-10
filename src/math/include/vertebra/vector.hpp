@@ -1,8 +1,9 @@
 #pragma once
+#include <algorithm>
 #include <cstddef>
 
-#include "vertebra/math.hpp"
 #include "vertebra/defs.hpp"
+#include "vertebra/math.hpp"
 
 namespace vtb
 {
@@ -28,18 +29,16 @@ VTB_WEAK void apply_element_wise(const T * pa, T * pr, T (*fn)(T))
   for (size_t i = 0; i < SIZE; ++i) pr[i] = fn(pa[i]);
 }
 
-#ifndef VTB_VEC_ACC
-
 #define VTB_VEC_ELEMENT_OPT(opt_name, elem_opt)                                       \
   template <typename T, size_t SIZE>                                                  \
-  VTB_WEAK void opt_name(const T * pa, const T * pb, T * pr)                            \
+  VTB_WEAK void opt_name(const T * pa, const T * pb, T * pr)                          \
   {                                                                                   \
     apply_element_wise<T, SIZE>(pa, pb, pr, [](T p, T q) { return (p)elem_opt(q); }); \
   }
 
 #define VTB_VEC_BROADCAST_OPT(opt_name, elem_opt)                                    \
   template <typename T, size_t SIZE>                                                 \
-  VTB_WEAK void opt_name(const T * pa, T s, T * pr)                                    \
+  VTB_WEAK void opt_name(const T * pa, T s, T * pr)                                  \
   {                                                                                  \
     apply_element_wise<T, SIZE>(pa, s, pr, [](T p, T q) { return (p)elem_opt(q); }); \
   }
@@ -110,12 +109,22 @@ VTB_WEAK T min(const T * pa)
 }
 
 template <typename T, size_t SIZE>
+VTB_WEAK T median(const T * pa)
+{
+  T cp[SIZE];
+  size_t mid = SIZE / 2;
+  std::nth_element(cp, cp + mid, cp + SIZE);
+  T hi = cp[mid];
+  if (n & 1) return hi;
+  T lo = *std::max_element(cp, cp + mid);
+  return lo + (hi - lo) / 2;
+}
+
+template <typename T, size_t SIZE>
 VTB_WEAK T mean(const T * pa)
 {
   return sum<T, SIZE>(pa) / SIZE;
 }
-
-#endif
 
 template <typename T, size_t SIZE>
 class Vector
