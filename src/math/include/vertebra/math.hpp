@@ -1,6 +1,8 @@
 #pragma once
 
 #include <cmath>
+#include <cstdlib>
+#include "vertebra/defs.hpp"
 
 #ifdef PI
 #undef PI
@@ -14,18 +16,22 @@ namespace vtb {
 constexpr float PI = 3.14159265358979323846f;
 constexpr float EPSILON = 1e-9f;
 
+#ifndef VTB_MATH_ACC
+
 template <class T>
-T clamp(const T & val, const T & lo, const T & hi)
+VTB_WEAK T clamp(T val, T lo, T hi)
 {
   return std::max(lo, std::min(val, hi));
 }
 
 template <class T>
-T abs(const T & val)
+T abs(T val)
 {
   using std::abs;
-  return abs(val);
+  return std::abs(val);
 }
+
+#endif
 
 float angular_normalize(float angle);
 

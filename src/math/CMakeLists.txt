@@ -7,6 +7,7 @@ project(math LANGUAGES CXX)
 
 add_library(${PROJECT_NAME} STATIC
   src/math.cpp
+  src/vector.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
@@ -14,6 +15,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 )
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
+  vtb::defs
 )
 
 add_library(vtb::${PROJECT_NAME} ALIAS ${PROJECT_NAME})

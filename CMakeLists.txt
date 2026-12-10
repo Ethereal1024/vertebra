@@ -9,10 +9,10 @@ add_subdirectory(src/control)
 add_subdirectory(src/design)
 add_subdirectory(src/generator)
 add_subdirectory(src/math)
+add_subdirectory(src/defs)
 
 add_library(${PROJECT_NAME} STATIC
   src/vertebra.cpp
-  src/geometry/include/vertebra/vector_base.hpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
@@ -24,4 +24,5 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
   vtb::design
   vtb::generator
   vtb::math
+  vtb::defs
 )

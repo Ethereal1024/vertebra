@@ -6,7 +6,6 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 project(geometry LANGUAGES CXX)
 
 add_library(${PROJECT_NAME} STATIC
-  src/vector_base.cpp
   src/vector2.cpp
   src/vector3.cpp
 )
