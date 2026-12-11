@@ -27,19 +27,13 @@ struct Acc
 {
 };
 
-template <typename CAL, typename T, size_t SIZE>
+template <size_t SIZE, typename T, typename CAL>
 struct VecCal
 {
 #define VTB_VEC_ELEMENT_OPT(opt_name, elem_opt)                                       \
   static void opt_name(const T * pa, const T * pb, T * pr)                            \
   {                                                                                   \
     apply_element_wise<T, SIZE>(pa, pb, pr, [](T p, T q) { return (p)elem_opt(q); }); \
-  }
-
-#define VTB_VEC_BROADCAST_OPT(opt_name, elem_opt)                                    \
-  static void opt_name(const T * pa, T s, T * pr)                                    \
-  {                                                                                  \
-    apply_element_wise<T, SIZE>(pa, s, pr, [](T p, T q) { return (p)elem_opt(q); }); \
   }
 
   VTB_VEC_ELEMENT_OPT(vec_add, +)
@@ -50,6 +44,14 @@ struct VecCal
   VTB_VEC_ELEMENT_OPT(vec_or, |)
   VTB_VEC_ELEMENT_OPT(vec_xor, ^)
 
+#undef VTB_VEC_ELEMENT_OPT
+
+#define VTB_VEC_BROADCAST_OPT(opt_name, elem_opt)                                    \
+  static void opt_name(const T * pa, T s, T * pr)                                    \
+  {                                                                                  \
+    apply_element_wise<T, SIZE>(pa, s, pr, [](T p, T q) { return (p)elem_opt(q); }); \
+  }
+
   VTB_VEC_BROADCAST_OPT(vec_add, +)
   VTB_VEC_BROADCAST_OPT(vec_sub, -)
   VTB_VEC_BROADCAST_OPT(vec_mul, *)
@@ -58,7 +60,6 @@ struct VecCal
   VTB_VEC_BROADCAST_OPT(vec_or, |)
   VTB_VEC_BROADCAST_OPT(vec_xor, ^)
 
-#undef VTB_VEC_ELEMENT_OPT
 #undef VTB_VEC_BROADCAST_OPT
 
   static T vec_sum(const T * pa)
@@ -119,9 +120,81 @@ struct VecCal
   }
 };
 
-template <typename CAL, typename T, size_t SIZE>
+template <size_t SIZE, typename T, typename CAL>
 struct VecCalAcc : VecCal<CAL, T, SIZE>
 {
 };
+
+#define VTB_VEC_OPT_WRAP_ABR(name)                                        \
+  template <size_t SIZE, typename T, typename CAL>                        \
+  void name##_select(const CAL & cal, const T * pa, const T * pb, T * pr) \
+  {                                                                       \
+    VecCalAcc<SIZE, T, CAL>::name(pa, pb, pr);                            \
+  }                                                                       \
+                                                                          \
+  template <size_t SIZE, typename T>                                      \
+  void name(const T * pa, const T * pb, T * pr)                           \
+  {                                                                       \
+    name##_select<SIZE>(Acc{}, pa, pb, pr);                               \
+  }
+
+VTB_VEC_OPT_WRAP_ABR(vec_add)
+VTB_VEC_OPT_WRAP_ABR(vec_sub)
+VTB_VEC_OPT_WRAP_ABR(vec_mul)
+VTB_VEC_OPT_WRAP_ABR(vec_div)
+VTB_VEC_OPT_WRAP_ABR(vec_and)
+VTB_VEC_OPT_WRAP_ABR(vec_or)
+VTB_VEC_OPT_WRAP_ABR(vec_xor)
+
+#undef VTB_VEC_OPT_WRAP_ABR
+
+#define VTB_VEC_OPT_WRAP_ASR(name)                               \
+  template <size_t SIZE, typename T, typename CAL>               \
+  void name##_select(const CAL & cal, const T * pa, T s, T * pr) \
+  {                                                              \
+    VecCalAcc<CAL, T, SIZE>::name(pa, s, pr);                    \
+  }                                                              \
+                                                                 \
+  template <size_t SIZE, typename T>                             \
+  void name(const T * pa, T s, T * pr)                           \
+  {                                                              \
+    name##_select<SIZE>(Acc{}, pa, s, pr);                       \
+  }
+
+VTB_VEC_OPT_WRAP_ASR(vec_add)
+VTB_VEC_OPT_WRAP_ASR(vec_sub)
+VTB_VEC_OPT_WRAP_ASR(vec_mul)
+VTB_VEC_OPT_WRAP_ASR(vec_div)
+VTB_VEC_OPT_WRAP_ASR(vec_and)
+VTB_VEC_OPT_WRAP_ASR(vec_or)
+VTB_VEC_OPT_WRAP_ASR(vec_xor)
+
+#undef VTB_VEC_OPT_WRAP_ASR
+
+#define VTB_VEC_OPT_WRAP_AB(name)                              \
+  template <size_t SIZE, typename T, typename CAL>             \
+  T name##_select(const CAL & cal, const T * pa, const T * pb) \
+  {                                                            \
+    VecCalAcc<CAL, T, SIZE>::##name##(pa, pb);                 \
+  }                                                            \
+                                                               \
+  template <size_t SIZE, typename T>                           \
+  T name(const T * pa, const T * pb)                           \
+  {                                                            \
+    name##_select<SIZE>(Acc{}, pa, pb);                        \
+  }
+
+#define VTB_VEC_OPT_WRAP_AB(name)                              \
+  template <size_t SIZE, typename T, typename CAL>             \
+  T name##_select(const CAL & cal, const T * pa, const T * pb) \
+  {                                                            \
+    VecCalAcc<CAL, T, SIZE>::##name##(pa, pb);                 \
+  }                                                            \
+                                                               \
+  template <size_t SIZE, typename T>                           \
+  T name(const T * pa, const T * pb)                           \
+  {                                                            \
+    name##_select<SIZE>(Acc{}, pa, pb);                        \
+  }
 
 }  // namespace vtb
