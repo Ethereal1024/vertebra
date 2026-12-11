@@ -8,6 +8,7 @@ project(math LANGUAGES CXX)
 add_library(${PROJECT_NAME} STATIC
   src/math.cpp
   src/vector.cpp
+  src/vec_cal.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC

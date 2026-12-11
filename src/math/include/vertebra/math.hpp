@@ -27,8 +27,13 @@ VTB_WEAK T clamp(T val, T lo, T hi)
 template <class T>
 T abs(T val)
 {
-  using std::abs;
   return std::abs(val);
+}
+
+template <class T>
+T sqrt(T val)
+{
+  return std::sqrt(val);
 }
 
 #endif
