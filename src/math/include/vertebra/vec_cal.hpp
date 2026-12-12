@@ -121,7 +121,7 @@ struct VecCal
 };
 
 template <size_t SIZE, typename T, typename CAL>
-struct VecCalAcc : VecCal<CAL, T, SIZE>
+struct VecCalAcc : VecCal<SIZE, T, CAL>
 {
 };
 
@@ -152,7 +152,7 @@ VTB_VEC_OPT_WRAP_ABR(vec_xor)
   template <size_t SIZE, typename T, typename CAL>               \
   void name##_select(const CAL & cal, const T * pa, T s, T * pr) \
   {                                                              \
-    VecCalAcc<CAL, T, SIZE>::name(pa, s, pr);                    \
+    VecCalAcc<SIZE, T, CAL>::name(pa, s, pr);                    \
   }                                                              \
                                                                  \
   template <size_t SIZE, typename T>                             \
@@ -175,7 +175,7 @@ VTB_VEC_OPT_WRAP_ASR(vec_xor)
   template <size_t SIZE, typename T, typename CAL>             \
   T name##_select(const CAL & cal, const T * pa, const T * pb) \
   {                                                            \
-    VecCalAcc<CAL, T, SIZE>::##name##(pa, pb);                 \
+    VecCalAcc<SIZE, T, CAL>::##name##(pa, pb);                 \
   }                                                            \
                                                                \
   template <size_t SIZE, typename T>                           \
@@ -188,7 +188,7 @@ VTB_VEC_OPT_WRAP_ASR(vec_xor)
   template <size_t SIZE, typename T, typename CAL>             \
   T name##_select(const CAL & cal, const T * pa, const T * pb) \
   {                                                            \
-    VecCalAcc<CAL, T, SIZE>::##name##(pa, pb);                 \
+    VecCalAcc<SIZE, T, CAL>::##name##(pa, pb);                 \
   }                                                            \
                                                                \
   template <size_t SIZE, typename T>                           \

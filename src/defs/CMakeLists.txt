@@ -7,6 +7,7 @@ project(defs LANGUAGES CXX)
 
 add_library(${PROJECT_NAME} STATIC
   src/defs.cpp
+  src/overridable.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
