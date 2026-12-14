@@ -10,7 +10,6 @@ struct OvrdFlag_
 }  // namespace ovrd_
 }  // namespace vtb
 
-
 #define VTB_CAT_I(a, b) a##b
 #define VTB_CAT(a, b) VTB_CAT_I(a, b)
 
@@ -29,8 +28,32 @@ struct OvrdFlag_
 #define VTB_IS_EMPTY_TUPLE_I(...) VTB_IS_PROBE(VTB_ARG_EMPTY_FLAG(__VA_ARGS__))
 #define VTB_IS_EMPTY_TUPLE(tuple) VTB_IS_EMPTY_TUPLE_I tuple
 
+#define VTB_MAKE_OVRD(                                                                          \
+  target_name, template_arg_defs, template_args, result_type, input_arg_defs, input_args, func) \
+  VTB_CAT(                                                                                      \
+    VTB_MAKE_OVRD_DISPATCH_,                                                                    \
+    VTB_CAT(VTB_IS_EMPTY_TUPLE(template_arg_defs), VTB_IS_EMPTY_TUPLE(input_arg_defs)))(        \
+    target_name, template_arg_defs, template_args, result_type, input_arg_defs, input_args, func)
 
-#define VTB_OVRD_ROUTE(template_arg_defs, template_args, input_arg_defs, input_args)
+#define VTB_MAKE_OVRD_DISPATCH_00(                                                              \
+  target_name, template_arg_defs, template_args, result_type, input_arg_defs, input_args, func) \
+  VTB_MAKE_OVRD_TI(                                                                             \
+    target_name, VTB_UNPAREN template_arg_defs, VTB_UNPAREN template_args, result_type,         \
+    VTB_UNPAREN input_arg_defs, VTB_UNPAREN input_args, func)
+
+#define VTB_MAKE_OVRD_DISPATCH_01(                                                              \
+  target_name, template_arg_defs, template_args, result_type, input_arg_defs, input_args, func) \
+  VTB_MAKE_OVRD_TX(                                                                             \
+    target_name, VTB_UNPAREN template_arg_defs, VTB_UNPAREN template_args, result_type, func)
+
+#define VTB_MAKE_OVRD_DISPATCH_10(                                                              \
+  target_name, template_arg_defs, template_args, result_type, input_arg_defs, input_args, func) \
+  VTB_MAKE_OVRD_XI(                                                                             \
+    target_name, result_type, VTB_UNPAREN input_arg_defs, VTB_UNPAREN input_args, func)
+
+#define VTB_MAKE_OVRD_DISPATCH_11(                                                              \
+  target_name, template_arg_defs, template_args, result_type, input_arg_defs, input_args, func) \
+  VTB_MAKE_OVRD_XX(target_name, result_type, func)
 
 #define VTB_MAKE_OVRD_TI(                                                                       \
   target_name, template_arg_defs, template_args, result_type, input_arg_defs, input_args, func) \

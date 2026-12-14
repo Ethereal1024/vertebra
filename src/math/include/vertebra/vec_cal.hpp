@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include "vertebra/math.hpp"
 
 namespace vtb
 {
@@ -88,31 +89,31 @@ struct VecCal
 
   static T vec_max(const T * pa)
   {
-    T m = p[0];
+    T m = pa[0];
     for (size_t i = 1; i < SIZE; ++i)
-      if (p[i] > m) m = p[i];
+      if (pa[i] > m) m = pa[i];
     return m;
   }
 
   static T vec_min(const T * pa)
   {
-    T m = p[0];
+    T m = pa[0];
     for (size_t i = 1; i < SIZE; ++i)
-      if (p[i] < m) m = p[i];
+      if (pa[i] < m) m = pa[i];
     return m;
   }
 
-  static T vec_mean(const T * pa) { return vec_sum<T, SIZE>(pa) / SIZE; }
-  static T vec_sqr_norm(const T * pa) { return vec_dot<T, SIZE>(pa, pa); }
+  static T vec_mean(const T * pa) { return vec_sum(pa) / SIZE; }
+  static T vec_sqr_norm(const T * pa) { return vec_dot(pa, pa); }
   static T vec_sse(const T * pa, const T * pb)
   {
-    return vec_sqr_norm<T, SIZE>(vec_sub<T, SIZE>(pa, pb));
+    return vec_sqr_norm(vec_sub(pa, pb));
   }
-  static T vec_mse(const T * pa, const T * pb) { return sse<T, SIZE>(pa, pb) / SIZE; }
+  static T vec_mse(const T * pa, const T * pb) { return sse(pa, pb) / SIZE; }
   static T vec_norm(const T * pa) { return sqrt<T>(vec_sqr_norm(pa)); }
   static T vec_eclidist(const T * pa, const T * pb)
   {
-    return vec_norm<T, SIZE>(vec_sub<T, SIZE>(pa, pb));
+    return vec_norm(vec_sub(pa, pb));
   }
   static void lerp(const T * pa, const T * pb, const T * pr, T t)
   {
