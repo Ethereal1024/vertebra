@@ -113,7 +113,7 @@ struct OvrdFlag_
   {                                                                                        \
     static result_type target_name##_raw(VTB_UNPAREN input_arg_defs)                       \
     {                                                                                      \
-      return impl_func<VTB_UNPAREN template_args>(VTB_UNPAREN input_args);                 \
+      return impl_func(VTB_UNPAREN input_args);                                            \
     }                                                                                      \
   };                                                                                       \
                                                                                            \
@@ -159,25 +159,25 @@ struct OvrdFlag_
     return target_name##_select<template_args>(vtb::ovrd_::OvrdFlag_{});                         \
   }
 
-#define VTB_MAKE_BASIC_XX(target_name, impl_func, result_type)                                \
-  template <typename OVRD_FLAG>                                                               \
-  struct target_name##Basic_                                                                  \
-  {                                                                                           \
-    static result_type target_name##_raw() { return impl_func<VTB_UNPAREN template_args>(); } \
-  };                                                                                          \
-                                                                                              \
-  template <typename OVRD_FLAG>                                                               \
-  struct target_name##Ovrd_ : target_name##Basic_<OVRD_FLAG>                                  \
-  {                                                                                           \
-  };                                                                                          \
-                                                                                              \
-  template <typename OVRD_FLAG>                                                               \
-  result_type target_name##_select(const OVRD_FLAG & flag)                                    \
-  {                                                                                           \
-    (void)flag;                                                                               \
-    return target_name##Ovrd_<OVRD_FLAG>::target_name##_raw();                                \
-  }                                                                                           \
-                                                                                              \
+#define VTB_MAKE_BASIC_XX(target_name, impl_func, result_type)     \
+  template <typename OVRD_FLAG>                                    \
+  struct target_name##Basic_                                       \
+  {                                                                \
+    static result_type target_name##_raw() { return impl_func(); } \
+  };                                                               \
+                                                                   \
+  template <typename OVRD_FLAG>                                    \
+  struct target_name##Ovrd_ : target_name##Basic_<OVRD_FLAG>       \
+  {                                                                \
+  };                                                               \
+                                                                   \
+  template <typename OVRD_FLAG>                                    \
+  result_type target_name##_select(const OVRD_FLAG & flag)         \
+  {                                                                \
+    (void)flag;                                                    \
+    return target_name##Ovrd_<OVRD_FLAG>::target_name##_raw();     \
+  }                                                                \
+                                                                   \
   result_type target_name() { return target_name##_select(vtb::ovrd_::OvrdFlag_{}); }
 
 #define VTB_MAKE_OVRD_TB(                                                                     \
@@ -206,6 +206,7 @@ struct OvrdFlag_
   };
 
 #define VTB_MAKE_OVRD_XX(target_name, impl_func, result_type, input_arg_defs, input_args)       \
+  template <>                                                                                   \
   struct target_name##Ovrd_<vtb::ovrd_::OvrdFlag_> : target_name##Basic_<vtb::ovrd_::OvrdFlag_> \
   {                                                                                             \
     static result_type target_name##_raw(VTB_UNPAREN input_arg_defs)                            \
