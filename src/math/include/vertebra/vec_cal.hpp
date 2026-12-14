@@ -79,37 +79,37 @@ T vec_dot_basic(const T * pa, const T * pb)
 template <size_t SIZE, typename T>
 void vec_clamp_basic(const T * pa, T * pr, T lo, T hi)
 {
-  apply_element_wise<T>(pa, pr, [lo, hi](T p) { return clamp(p, lo, hi); });
+  for (size_t i = 0; i < SIZE; ++i) pr[i] = clamp(pa[i], lo, hi);
 }
 
 template <size_t SIZE, typename T>
 void vec_abs_basic(const T * pa, T * pr)
 {
-  apply_element_wise<T>(pa, pr, [](T p) { return abs(p); });
+  apply_element_wise<SIZE, T>(pa, pr, [](T p) { return abs(p); });
 }
 
 template <size_t SIZE, typename T>
 void vec_max_basic(const T * pa, const T * pb, T * pr)
 {
-  apply_element_wise(pa, pb, pr, [](T p, T q) { return max(p, q); })
+  apply_element_wise<SIZE>(pa, pb, pr, [](T p, T q) { return max(p, q); });
 }
 
 template <size_t SIZE, typename T>
 void vec_min_basic(const T * pa, const T * pb, T * pr)
 {
-  apply_element_wise(pa, pb, pr, [](T p, T q) { return min(p, q); })
+  apply_element_wise<SIZE>(pa, pb, pr, [](T p, T q) { return min(p, q); });
 }
 
 template <size_t SIZE, typename T>
 void vec_max_basic(const T * pa, T s, T * pr)
 {
-  apply_element_wise(pa, s, pr, [](T p, T q) { return max(p, q); })
+  apply_element_wise<SIZE>(pa, s, pr, [](T p, T q) { return max(p, q); });
 }
 
 template <size_t SIZE, typename T>
 void vec_min_basic(const T * pa, T s, T * pr)
 {
-  apply_element_wise(pa, s, pr, [](T p, T q) { return min(p, q); })
+  apply_element_wise<SIZE>(pa, s, pr, [](T p, T q) { return min(p, q); });
 }
 
 template <size_t SIZE, typename T>
@@ -133,37 +133,41 @@ T vec_min_elem_basic(const T * pa)
 template <size_t SIZE, typename T>
 T vec_mean_basic(const T * pa)
 {
-  return vec_sum(pa) / SIZE;
+  return vec_sum<SIZE>(pa) / SIZE;
 }
 template <size_t SIZE, typename T>
 T vec_sqr_norm_basic(const T * pa)
 {
-  return vec_dot(pa, pa);
+  return vec_dot<SIZE>(pa, pa);
 }
 template <size_t SIZE, typename T>
 T vec_sse_basic(const T * pa, const T * pb)
 {
-  return vec_sqr_norm(vec_sub(pa, pb));
+  T tmp[SIZE];
+  vec_sub<SIZE>(pa, pb, tmp);
+  return vec_sqr_norm<SIZE>(tmp);
 }
 template <size_t SIZE, typename T>
 T vec_mse_basic(const T * pa, const T * pb)
 {
-  return sse(pa, pb) / SIZE;
+  return vec_sse_basic<SIZE>(pa, pb) / SIZE;
 }
 template <size_t SIZE, typename T>
 T vec_norm_basic(const T * pa)
 {
-  return sqrt<T>(vec_sqr_norm(pa));
+  return sqrt<T>(vec_sqr_norm<SIZE>(pa));
 }
 template <size_t SIZE, typename T>
 T vec_eclidist_basic(const T * pa, const T * pb)
 {
-  return vec_norm(vec_sub(pa, pb));
+  T tmp[SIZE];
+  vec_sub<SIZE>(pa, pb, tmp);
+  return vec_norm<SIZE>(tmp);
 }
 template <size_t SIZE, typename T>
 void vec_lerp_basic(const T * pa, const T * pb, const T * pr, T t)
 {
-  apply_element_wise<SIZE, T>(pa, pb, pr, [t](T a, T b) { return a + (b - a) * t; });
+  for (size_t i = 0; i < SIZE; ++i) pr[i] = pa[i] + (pb[i] - pa[i]) * t;
 }
 
 #define VTB_MAKE_BASIC_VEC_ABR(target_name, impl_func)                  \

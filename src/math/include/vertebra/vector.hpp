@@ -1,5 +1,6 @@
 #pragma once
 #include <cstddef>
+#include <string>
 
 #include "vertebra/defs.hpp"
 #include "vertebra/math.hpp"
@@ -14,23 +15,22 @@ class Vector
 public:
   T * data() { return data_; }
 
-  static constexpr Vector<SIZE, T> apply_element_wise(
-    const Vector<SIZE, T> & a, const Vector<SIZE, T> & b, T (*fn)(T, T)) const
+  static Vector<SIZE, T> apply_element_wise(
+    const Vector<SIZE, T> & a, const Vector<SIZE, T> & b, T (*fn)(T, T))
   {
     Vector<SIZE, T> v;
     apply_element_wise<SIZE>(a.data_, b.data_, v.data_, SIZE, fn);
     return v;
   }
 
-  static constexpr Vector<SIZE, T> apply_element_wise(
-    const Vector<SIZE, T> & a, T s, T (*fn)(T, T)) const
+  static Vector<SIZE, T> apply_element_wise(const Vector<SIZE, T> & a, T s, T (*fn)(T, T))
   {
     Vector<SIZE, T> v;
     apply_element_wise<SIZE>(a.data_, s, v.data_, SIZE, fn);
     return v;
   }
 
-  static constexpr Vector<SIZE, T> apply_element_wise(const Vector<SIZE, T> & a, T (*fn)(T)) const
+  static Vector<SIZE, T> apply_element_wise(const Vector<SIZE, T> & a, T (*fn)(T))
   {
     Vector<SIZE, T> v;
     apply_element_wise<SIZE>(a.data_, v.data_, SIZE, fn);
@@ -156,10 +156,7 @@ public:
     return v;
   }
 
-  Vector<SIZE, T> normalized(const Vector<SIZE, T> & o, T t) const
-  {
-    return (*this / this->norm());
-  }
+  Vector<SIZE, T> normalized() const { return (*this / this->norm()); }
 
   Vector<SIZE, T> max_limited(T hi)
   {
@@ -277,7 +274,7 @@ public:
     return *this;
   }
 
-  Vector<SIZE, T> & normalize(const Vector<SIZE, T> & o, T t)
+  Vector<SIZE, T> & normalize()
   {
     this /= this->norm();
     return *this;
@@ -295,14 +292,37 @@ public:
     return *this;
   }
 
-  T dot(const Vector<SIZE, T> & o) const { return vec_dot(data_, o.data_); }
-  T distance_to(const Vector<SIZE, T> & o) const { return vec_eclidist(data_, o.data_); }
   T sum() const { return vec_sum(data_); }
   T max_element() const { return vec_max_elem(data_); }
   T min_element() const { return vec_min_elem(data_); }
   T mean() const { return vec_mean(data_); }
-  T sqr_norm() const { return vec_sqr_norm(data_); }
+  T sqared_norm() const { return vec_sqr_norm(data_); }
   T norm() const { return vec_norm(data_); }
+
+  static T dot(const Vector<SIZE, T> & a, const Vector<SIZE, T> & b)
+  {
+    return vec_dot(a.data_, b.data_);
+  }
+
+  static T distance(const Vector<SIZE, T> & a, const Vector<SIZE, T> & b)
+  {
+    return vec_eclidist(a.data_, b.data_);
+  }
+
+  static T angle(const Vector<SIZE, T> & a, const Vector<SIZE, T> & b)
+  {
+    return acos(dot(a, b) / (a.norm() * b.norm()));
+  }
+
+  // static std::string to_string(const Vector<SIZE, T> & a) {
+  //   std::string str;
+  //   str += "(";
+
+  // }
+
+  T dot(const Vector<SIZE, T> & o) const { return dot(*this, o); }
+  T distance_to(const Vector<SIZE, T> & o) const { return distance(*this, o); }
+  T angle_with(const Vector<SIZE, T> & o) const { return angle(*this, o); }
 
 protected:
   T data_[SIZE];

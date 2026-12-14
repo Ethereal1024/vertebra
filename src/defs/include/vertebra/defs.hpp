@@ -1,10 +1,5 @@
 #pragma once
 
-namespace vtb
-{
-
-}
-
 #define VTB_CAT_I(a, b) a##b
 #define VTB_CAT(a, b) VTB_CAT_I(a, b)
 
@@ -25,3 +20,8 @@ namespace vtb
 #define VTB_IS_EMPTY_TUPLE(tuple) I_VTB_IS_EMPTY_TUPLE tuple
 
 #define VTB_WEAK __attribute__((weak))
+
+namespace vtb
+{
+
+}
