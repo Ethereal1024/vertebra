@@ -1,5 +1,4 @@
 #pragma once
-#include <algorithm>
 #include <cstddef>
 
 #include "vertebra/defs.hpp"
@@ -16,32 +15,294 @@ public:
   T * data() { return data_; }
 
   static constexpr Vector<SIZE, T> apply_element_wise(
-    const Vector<SIZE, T> & a, const Vector<SIZE, T> & b, T (*fn)(T, T))
+    const Vector<SIZE, T> & a, const Vector<SIZE, T> & b, T (*fn)(T, T)) const
   {
     Vector<SIZE, T> v;
     apply_element_wise<SIZE>(a.data_, b.data_, v.data_, SIZE, fn);
     return v;
   }
 
-  static constexpr Vector<SIZE, T> apply_element_wise(const Vector<SIZE, T> & a, T s, T (*fn)(T, T))
+  static constexpr Vector<SIZE, T> apply_element_wise(
+    const Vector<SIZE, T> & a, T s, T (*fn)(T, T)) const
   {
     Vector<SIZE, T> v;
     apply_element_wise<SIZE>(a.data_, s, v.data_, SIZE, fn);
     return v;
   }
 
-  static constexpr Vector<SIZE, T> apply_element_wise(const Vector<SIZE, T> & a, T (*fn)(T))
+  static constexpr Vector<SIZE, T> apply_element_wise(const Vector<SIZE, T> & a, T (*fn)(T)) const
   {
     Vector<SIZE, T> v;
     apply_element_wise<SIZE>(a.data_, v.data_, SIZE, fn);
     return v;
   }
 
-  Vector<SIZE, T> operator+(const Vector<SIZE, T> & o) const {
+  Vector<SIZE, T> operator+(const Vector<SIZE, T> & o) const
+  {
     Vector<SIZE, T> v;
     vec_add<SIZE>(data_, o.data_, v.data_);
     return v;
   }
+
+  Vector<SIZE, T> operator-(const Vector<SIZE, T> & o) const
+  {
+    Vector<SIZE, T> v;
+    vec_sub<SIZE>(data_, o.data_, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator*(const Vector<SIZE, T> & o) const
+  {
+    Vector<SIZE, T> v;
+    vec_mul<SIZE>(data_, o.data_, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator/(const Vector<SIZE, T> & o) const
+  {
+    Vector<SIZE, T> v;
+    vec_div<SIZE>(data_, o.data_, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator&(const Vector<SIZE, T> & o) const
+  {
+    Vector<SIZE, T> v;
+    vec_and<SIZE>(data_, o.data_, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator|(const Vector<SIZE, T> & o) const
+  {
+    Vector<SIZE, T> v;
+    vec_or<SIZE>(data_, o.data_, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator^(const Vector<SIZE, T> & o) const
+  {
+    Vector<SIZE, T> v;
+    vec_xor<SIZE>(data_, o.data_, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator+(T s) const
+  {
+    Vector<SIZE, T> v;
+    vec_add<SIZE>(data_, s, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator-(T s) const
+  {
+    Vector<SIZE, T> v;
+    vec_sub<SIZE>(data_, s, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator*(T s) const
+  {
+    Vector<SIZE, T> v;
+    vec_mul<SIZE>(data_, s, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator/(T s) const
+  {
+    Vector<SIZE, T> v;
+    vec_div<SIZE>(data_, s, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator&(T s) const
+  {
+    Vector<SIZE, T> v;
+    vec_and<SIZE>(data_, s, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator|(T s) const
+  {
+    Vector<SIZE, T> v;
+    vec_or<SIZE>(data_, s, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> operator^(T s) const
+  {
+    Vector<SIZE, T> v;
+    vec_xor<SIZE>(data_, s, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> abs() const
+  {
+    Vector<SIZE, T> v;
+    vec_abs(data_, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> clamped(T lo, T hi) const
+  {
+    Vector<SIZE, T> v;
+    vec_clamp(data_, v.data_, lo, hi);
+    return v;
+  }
+
+  Vector<SIZE, T> lerped_with(const Vector<SIZE, T> & o, T t) const
+  {
+    Vector<SIZE, T> v;
+    vec_lerp(data_, o.data_, v.data_, t);
+    return v;
+  }
+
+  Vector<SIZE, T> normalized(const Vector<SIZE, T> & o, T t) const
+  {
+    return (*this / this->norm());
+  }
+
+  Vector<SIZE, T> max_limited(T hi)
+  {
+    Vector<SIZE, T> v;
+    vec_max(data_, hi, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> min_limited(T lo)
+  {
+    Vector<SIZE, T> v;
+    vec_min(data_, lo, v.data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & operator+=(const Vector<SIZE, T> & o)
+  {
+    vec_add<SIZE>(data_, o.data_, data_);
+    return *this;
+  }
+
+  Vector<SIZE, T> & operator-=(const Vector<SIZE, T> & o)
+  {
+    vec_sub<SIZE>(data_, o.data_, data_);
+    return *this;
+  }
+
+  Vector<SIZE, T> & operator*=(const Vector<SIZE, T> & o)
+  {
+    vec_mul<SIZE>(data_, o.data_, data_);
+    return *this;
+  }
+
+  Vector<SIZE, T> & operator/=(const Vector<SIZE, T> & o)
+  {
+    vec_div<SIZE>(data_, o.data_, data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & operator&=(const Vector<SIZE, T> & o)
+  {
+    vec_and<SIZE>(data_, o.data_, data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & operator|=(const Vector<SIZE, T> & o)
+  {
+    vec_or<SIZE>(data_, o.data_, data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & operator^=(const Vector<SIZE, T> & o)
+  {
+    vec_xor<SIZE>(data_, o.data_, data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & operator+=(T s)
+  {
+    vec_add<SIZE>(data_, s, data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & operator-=(T s)
+  {
+    vec_sub<SIZE>(data_, s, data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & operator*=(T s)
+  {
+    vec_mul<SIZE>(data_, s, data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & operator/=(T s)
+  {
+    vec_div<SIZE>(data_, s, data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & operator&=(T s)
+  {
+    vec_and<SIZE>(data_, s, data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & operator|=(T s)
+  {
+    vec_or<SIZE>(data_, s, data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & operator^=(T s)
+  {
+    vec_xor<SIZE>(data_, s, data_);
+    return v;
+  }
+
+  Vector<SIZE, T> & clamp(T lo, T hi)
+  {
+    vec_clamp(data_, data_, lo, hi);
+    return *this;
+  }
+
+  Vector<SIZE, T> & lerp_with(const Vector<SIZE, T> & o, T t)
+  {
+    vec_lerp(data_, o.data_, data_, t);
+    return *this;
+  }
+
+  Vector<SIZE, T> & abs_inplace()
+  {
+    vec_abs(data_, data_);
+    return *this;
+  }
+
+  Vector<SIZE, T> & normalize(const Vector<SIZE, T> & o, T t)
+  {
+    this /= this->norm();
+    return *this;
+  }
+
+  Vector<SIZE, T> & max_limit(T hi)
+  {
+    vec_max(data_, hi, data_);
+    return *this;
+  }
+
+  Vector<SIZE, T> & min_limit(T lo)
+  {
+    vec_min(data_, lo, data_);
+    return *this;
+  }
+
+  T dot(const Vector<SIZE, T> & o) const { return vec_dot(data_, o.data_); }
+  T distance_to(const Vector<SIZE, T> & o) const { return vec_eclidist(data_, o.data_); }
+  T sum() const { return vec_sum(data_); }
+  T max_element() const { return vec_max_elem(data_); }
+  T min_element() const { return vec_min_elem(data_); }
+  T mean() const { return vec_mean(data_); }
+  T sqr_norm() const { return vec_sqr_norm(data_); }
+  T norm() const { return vec_norm(data_); }
 
 protected:
   T data_[SIZE];
