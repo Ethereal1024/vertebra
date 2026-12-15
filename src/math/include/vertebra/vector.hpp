@@ -193,67 +193,67 @@ public:
   Vector<SIZE, T> & operator/=(const Vector<SIZE, T> & o)
   {
     vec_div<SIZE>(data_, o.data_, data_);
-    return v;
+    return *this;
   }
 
   Vector<SIZE, T> & operator&=(const Vector<SIZE, T> & o)
   {
     vec_and<SIZE>(data_, o.data_, data_);
-    return v;
+    return *this;
   }
 
   Vector<SIZE, T> & operator|=(const Vector<SIZE, T> & o)
   {
     vec_or<SIZE>(data_, o.data_, data_);
-    return v;
+    return *this;
   }
 
   Vector<SIZE, T> & operator^=(const Vector<SIZE, T> & o)
   {
     vec_xor<SIZE>(data_, o.data_, data_);
-    return v;
+    return *this;
   }
 
   Vector<SIZE, T> & operator+=(T s)
   {
     vec_add<SIZE>(data_, s, data_);
-    return v;
+    return *this;
   }
 
   Vector<SIZE, T> & operator-=(T s)
   {
     vec_sub<SIZE>(data_, s, data_);
-    return v;
+    return *this;
   }
 
   Vector<SIZE, T> & operator*=(T s)
   {
     vec_mul<SIZE>(data_, s, data_);
-    return v;
+    return *this;
   }
 
   Vector<SIZE, T> & operator/=(T s)
   {
     vec_div<SIZE>(data_, s, data_);
-    return v;
+    return *this;
   }
 
   Vector<SIZE, T> & operator&=(T s)
   {
     vec_and<SIZE>(data_, s, data_);
-    return v;
+    return *this;
   }
 
   Vector<SIZE, T> & operator|=(T s)
   {
     vec_or<SIZE>(data_, s, data_);
-    return v;
+    return *this;
   }
 
   Vector<SIZE, T> & operator^=(T s)
   {
     vec_xor<SIZE>(data_, s, data_);
-    return v;
+    return *this;
   }
 
   Vector<SIZE, T> & clamp(T lo, T hi)

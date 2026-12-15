@@ -131,6 +131,21 @@ T vec_min_elem_basic(const T * pa)
 }
 
 template <size_t SIZE, typename T>
+T vec_sum(const T * pa);
+
+template <size_t SIZE, typename T>
+T vec_dot(const T * pa);
+
+template <size_t SIZE, typename T>
+T vec_sub(const T * pa);
+
+template <size_t SIZE, typename T>
+T vec_sqr_norm(const T * pa);
+
+template <size_t SIZE, typename T>
+T vec_norm(const T * pa);
+
+template <size_t SIZE, typename T>
 T vec_mean_basic(const T * pa)
 {
   return vec_sum<SIZE>(pa) / SIZE;
@@ -173,7 +188,7 @@ void vec_lerp_basic(const T * pa, const T * pb, const T * pr, T t)
 #define VTB_MAKE_BASIC_VEC_ABR(target_name, impl_func)                  \
   VTB_MAKE_BASIC(                                                       \
     target_name, impl_func, (size_t SIZE, typename T), (SIZE, T), void, \
-    (const T * pa, const T * pb, T * pr), (pa, pb, pr))
+    (const T * pa, const T * pb, T * pr), (pa, pb, pr), ELEMENT)
 
 VTB_MAKE_BASIC_VEC_ABR(vec_add, vec_add_basic)
 VTB_MAKE_BASIC_VEC_ABR(vec_sub, vec_sub_basic)
@@ -190,7 +205,7 @@ VTB_MAKE_BASIC_VEC_ABR(vec_min, vec_min_basic)
 #define VTB_MAKE_BASIC_VEC_ASR(target_name, impl_func)                  \
   VTB_MAKE_BASIC(                                                       \
     target_name, impl_func, (size_t SIZE, typename T), (SIZE, T), void, \
-    (const T * pa, T s, T * pr), (pa, s, pr))
+    (const T * pa, T s, T * pr), (pa, s, pr), BROADCAST)
 
 VTB_MAKE_BASIC_VEC_ASR(vec_add, vec_add_basic)
 VTB_MAKE_BASIC_VEC_ASR(vec_sub, vec_sub_basic)

@@ -22,33 +22,45 @@ constexpr float EPSILON = 1e-9f;
 #ifndef VTB_MATH_ACC
 
 template <typename T>
-T clamp(T val, T lo, T hi)
+T clamp_basic(T val, T lo, T hi)
 {
   return std::max(lo, std::min(val, hi));
 }
 
-#define VTB_MAKE_BASIC_OPT_V(target_name, impl_func) \
-  VTB_MAKE_BASIC(target_name, impl_func, (typename T), (T), T, (T val), (val))
+VTB_MAKE_BASIC(clamp, clamp_basic, (typename T), (T), T, (T val, T lo, T hi), (val, lo, hi))
 
-VTB_MAKE_BASIC_OPT_V(sqrt, std::sqrt)
-VTB_MAKE_BASIC_OPT_V(abs, std::abs)
-VTB_MAKE_BASIC_OPT_V(sin, std::sin)
-VTB_MAKE_BASIC_OPT_V(cos, std::cos)
-VTB_MAKE_BASIC_OPT_V(tan, std::tan)
-VTB_MAKE_BASIC_OPT_V(asin, std::asin)
-VTB_MAKE_BASIC_OPT_V(acos, std::acos)
-VTB_MAKE_BASIC_OPT_V(atan, std::atan)
-VTB_MAKE_BASIC_OPT_V(atan2, std::atan2)
+#define VTB_BASIC_MATH_WRAP_V(func_name) \
+  template <typename T>                  \
+  T func_name##_basic(T val)             \
+  {                                      \
+    return std::func_name(val);          \
+  }                                      \
+  VTB_MAKE_BASIC(func_name, func_name##_basic, (typename T), (T), T, (T val), (val))
 
-#undef VTB_MAKE_BASIC_OPT_V
+VTB_BASIC_MATH_WRAP_V(sqrt)
+VTB_BASIC_MATH_WRAP_V(abs)
+VTB_BASIC_MATH_WRAP_V(sin)
+VTB_BASIC_MATH_WRAP_V(cos)
+VTB_BASIC_MATH_WRAP_V(tan)
+VTB_BASIC_MATH_WRAP_V(asin)
+VTB_BASIC_MATH_WRAP_V(acos)
+VTB_BASIC_MATH_WRAP_V(atan)
 
-#define VTB_MAKE_BASIC_OPT_AB(target_name, impl_func) \
-  VTB_MAKE_BASIC(target_name, impl_func, (typename T), (T), T, (T a, T b), (a, b))
+#undef VTB_BASIC_MATH_WRAP_AB
 
-VTB_MAKE_BASIC_OPT_AB(max, std::max)
-VTB_MAKE_BASIC_OPT_AB(min, std::min)
+#define VTB_BASIC_MATH_WRAP_AB(func_name) \
+  template <typename T>                   \
+  T func_name##_basic(T a, T b)           \
+  {                                       \
+    return std::func_name(a, b);          \
+  }                                       \
+  VTB_MAKE_BASIC(func_name, func_name##_basic, (typename T), (T), T, (T a, T b), (a, b))
 
-#undef VTB_MAKE_BASIC_OPT_AB
+VTB_BASIC_MATH_WRAP_AB(max)
+VTB_BASIC_MATH_WRAP_AB(min)
+VTB_BASIC_MATH_WRAP_AB(atan2)
+
+#undef VTB_BASIC_MATH_WRAP_AB
 
 #endif
 
