@@ -185,6 +185,14 @@ void vec_lerp_basic(const T * pa, const T * pb, const T * pr, T t)
   for (size_t i = 0; i < SIZE; ++i) pr[i] = pa[i] + (pb[i] - pa[i]) * t;
 }
 
+template <size_t SIZE, typename T>
+bool vec_equal_basic(const T * pa, const T * pb)
+{
+  bool result = true;
+  for (size_t i = 0; i < SIZE; ++i) result &= (pa[i] == pb[i]);
+  return result;
+}
+
 #define VTB_MAKE_BASIC_VEC_ABR(target_name, impl_func)                  \
   VTB_MAKE_BASIC(                                                       \
     target_name, impl_func, (size_t SIZE, typename T), (SIZE, T), void, \
@@ -228,6 +236,7 @@ VTB_MAKE_BASIC_VEC_AB(vec_dot, vec_dot_basic)
 VTB_MAKE_BASIC_VEC_AB(vec_sse, vec_sse_basic)
 VTB_MAKE_BASIC_VEC_AB(vec_mse, vec_mse_basic)
 VTB_MAKE_BASIC_VEC_AB(vec_eclidist, vec_eclidist_basic)
+VTB_MAKE_BASIC_VEC_AB(vec_equal, vec_equal_basic)
 
 #undef VTB_MAKE_BASIC_VEC_AB
 

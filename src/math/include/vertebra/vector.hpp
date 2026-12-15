@@ -14,6 +14,8 @@ class Vector
 {
 public:
   T * data() { return data_; }
+  T & operator[](size_t index) { return data_[index]; }
+  const T & operator[](size_t index) const { return data_[index]; }
 
   static Vector<SIZE, T> apply_element_wise(
     const Vector<SIZE, T> & a, const Vector<SIZE, T> & b, T (*fn)(T, T))
@@ -314,11 +316,17 @@ public:
     return acos(dot(a, b) / (a.norm() * b.norm()));
   }
 
-  // static std::string to_string(const Vector<SIZE, T> & a) {
-  //   std::string str;
-  //   str += "(";
-
-  // }
+  static std::string to_string(const Vector<SIZE, T> & a)
+  {
+    std::string str;
+    str += "(";
+    for (size_t i = 0; i < SIZE; ++i) {
+      if (i != 0) str += ", ";
+      str += to_string(a.data_[i]);
+    }
+    str += ")";
+    return str;
+  }
 
   T dot(const Vector<SIZE, T> & o) const { return dot(*this, o); }
   T distance_to(const Vector<SIZE, T> & o) const { return distance(*this, o); }
