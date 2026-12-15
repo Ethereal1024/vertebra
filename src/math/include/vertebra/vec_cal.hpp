@@ -26,6 +26,9 @@ void apply_element_wise(const T * pa, T * pr, T (*fn)(T))
   for (size_t i = 0; i < SIZE; ++i) pr[i] = fn(pa[i]);
 }
 
+namespace basic
+{
+
 #define VTB_VEC_ELEMENT_OPT(opt_name, elem_opt)                                       \
   template <size_t SIZE, typename T>                                                  \
   void opt_name(const T * pa, const T * pb, T * pr)                                   \
@@ -192,21 +195,22 @@ bool vec_equal_basic(const T * pa, const T * pb)
   for (size_t i = 0; i < SIZE; ++i) result &= (pa[i] == pb[i]);
   return result;
 }
+}  // namespace basic
 
 #define VTB_MAKE_BASIC_VEC_ABR(target_name, impl_func)                  \
   VTB_MAKE_BASIC(                                                       \
     target_name, impl_func, (size_t SIZE, typename T), (SIZE, T), void, \
     (const T * pa, const T * pb, T * pr), (pa, pb, pr), ELEMENT)
 
-VTB_MAKE_BASIC_VEC_ABR(vec_add, vec_add_basic)
-VTB_MAKE_BASIC_VEC_ABR(vec_sub, vec_sub_basic)
-VTB_MAKE_BASIC_VEC_ABR(vec_mul, vec_mul_basic)
-VTB_MAKE_BASIC_VEC_ABR(vec_div, vec_div_basic)
-VTB_MAKE_BASIC_VEC_ABR(vec_and, vec_and_basic)
-VTB_MAKE_BASIC_VEC_ABR(vec_or, vec_or_basic)
-VTB_MAKE_BASIC_VEC_ABR(vec_xor, vec_xor_basic)
-VTB_MAKE_BASIC_VEC_ABR(vec_max, vec_max_basic)
-VTB_MAKE_BASIC_VEC_ABR(vec_min, vec_min_basic)
+VTB_MAKE_BASIC_VEC_ABR(vec_add, basic::vec_add_basic)
+VTB_MAKE_BASIC_VEC_ABR(vec_sub, basic::vec_sub_basic)
+VTB_MAKE_BASIC_VEC_ABR(vec_mul, basic::vec_mul_basic)
+VTB_MAKE_BASIC_VEC_ABR(vec_div, basic::vec_div_basic)
+VTB_MAKE_BASIC_VEC_ABR(vec_and, basic::vec_and_basic)
+VTB_MAKE_BASIC_VEC_ABR(vec_or, basic::vec_or_basic)
+VTB_MAKE_BASIC_VEC_ABR(vec_xor, basic::vec_xor_basic)
+VTB_MAKE_BASIC_VEC_ABR(vec_max, basic::vec_max_basic)
+VTB_MAKE_BASIC_VEC_ABR(vec_min, basic::vec_min_basic)
 
 #undef VTB_MAKE_BASIC_VEC_ABR
 
@@ -215,15 +219,15 @@ VTB_MAKE_BASIC_VEC_ABR(vec_min, vec_min_basic)
     target_name, impl_func, (size_t SIZE, typename T), (SIZE, T), void, \
     (const T * pa, T s, T * pr), (pa, s, pr), BROADCAST)
 
-VTB_MAKE_BASIC_VEC_ASR(vec_add, vec_add_basic)
-VTB_MAKE_BASIC_VEC_ASR(vec_sub, vec_sub_basic)
-VTB_MAKE_BASIC_VEC_ASR(vec_mul, vec_mul_basic)
-VTB_MAKE_BASIC_VEC_ASR(vec_div, vec_div_basic)
-VTB_MAKE_BASIC_VEC_ASR(vec_and, vec_and_basic)
-VTB_MAKE_BASIC_VEC_ASR(vec_or, vec_or_basic)
-VTB_MAKE_BASIC_VEC_ASR(vec_xor, vec_xor_basic)
-VTB_MAKE_BASIC_VEC_ASR(vec_max, vec_max_basic)
-VTB_MAKE_BASIC_VEC_ASR(vec_min, vec_min_basic)
+VTB_MAKE_BASIC_VEC_ASR(vec_add, basic::vec_add_basic)
+VTB_MAKE_BASIC_VEC_ASR(vec_sub, basic::vec_sub_basic)
+VTB_MAKE_BASIC_VEC_ASR(vec_mul, basic::vec_mul_basic)
+VTB_MAKE_BASIC_VEC_ASR(vec_div, basic::vec_div_basic)
+VTB_MAKE_BASIC_VEC_ASR(vec_and, basic::vec_and_basic)
+VTB_MAKE_BASIC_VEC_ASR(vec_or, basic::vec_or_basic)
+VTB_MAKE_BASIC_VEC_ASR(vec_xor, basic::vec_xor_basic)
+VTB_MAKE_BASIC_VEC_ASR(vec_max, basic::vec_max_basic)
+VTB_MAKE_BASIC_VEC_ASR(vec_min, basic::vec_min_basic)
 
 #undef VTB_MAKE_BASIC_VEC_ASR
 
@@ -232,11 +236,11 @@ VTB_MAKE_BASIC_VEC_ASR(vec_min, vec_min_basic)
     target_name, impl_func, (size_t SIZE, typename T), (SIZE, T), T, (const T * pa, const T * pb), \
     (pa, pb))
 
-VTB_MAKE_BASIC_VEC_AB(vec_dot, vec_dot_basic)
-VTB_MAKE_BASIC_VEC_AB(vec_sse, vec_sse_basic)
-VTB_MAKE_BASIC_VEC_AB(vec_mse, vec_mse_basic)
-VTB_MAKE_BASIC_VEC_AB(vec_eclidist, vec_eclidist_basic)
-VTB_MAKE_BASIC_VEC_AB(vec_equal, vec_equal_basic)
+VTB_MAKE_BASIC_VEC_AB(vec_dot, basic::vec_dot_basic)
+VTB_MAKE_BASIC_VEC_AB(vec_sse, basic::vec_sse_basic)
+VTB_MAKE_BASIC_VEC_AB(vec_mse, basic::vec_mse_basic)
+VTB_MAKE_BASIC_VEC_AB(vec_eclidist, basic::vec_eclidist_basic)
+VTB_MAKE_BASIC_VEC_AB(vec_equal, basic::vec_equal_basic)
 
 #undef VTB_MAKE_BASIC_VEC_AB
 
@@ -244,23 +248,23 @@ VTB_MAKE_BASIC_VEC_AB(vec_equal, vec_equal_basic)
   VTB_MAKE_BASIC(                                    \
     target_name, impl_func, (size_t SIZE, typename T), (SIZE, T), T, (const T * pa), (pa))
 
-VTB_MAKE_BASIC_VEC_A(vec_sum, vec_sum_basic)
-VTB_MAKE_BASIC_VEC_A(vec_max_elem, vec_max_elem_basic)
-VTB_MAKE_BASIC_VEC_A(vec_min_elem, vec_min_elem_basic)
-VTB_MAKE_BASIC_VEC_A(vec_mean, vec_mean_basic)
-VTB_MAKE_BASIC_VEC_A(vec_sqr_norm, vec_sqr_norm_basic)
-VTB_MAKE_BASIC_VEC_A(vec_norm, vec_norm_basic)
+VTB_MAKE_BASIC_VEC_A(vec_sum, basic::vec_sum_basic)
+VTB_MAKE_BASIC_VEC_A(vec_max_elem, basic::vec_max_elem_basic)
+VTB_MAKE_BASIC_VEC_A(vec_min_elem, basic::vec_min_elem_basic)
+VTB_MAKE_BASIC_VEC_A(vec_mean, basic::vec_mean_basic)
+VTB_MAKE_BASIC_VEC_A(vec_sqr_norm, basic::vec_sqr_norm_basic)
+VTB_MAKE_BASIC_VEC_A(vec_norm, basic::vec_norm_basic)
 
 VTB_MAKE_BASIC(
-  vec_abs, vec_abs_basic, (size_t SIZE, typename T), (SIZE, T), void, (const T * pa, T * pr),
+  vec_abs, basic::vec_abs_basic, (size_t SIZE, typename T), (SIZE, T), void, (const T * pa, T * pr),
   (pa, pr))
 
 VTB_MAKE_BASIC(
-  vec_clamp, vec_clamp_basic, (size_t SIZE, typename T), (SIZE, T), void,
+  vec_clamp, basic::vec_clamp_basic, (size_t SIZE, typename T), (SIZE, T), void,
   (const T * pa, T * pr, T lo, T hi), (pa, pr, lo, hi))
 
 VTB_MAKE_BASIC(
-  vec_lerp, vec_lerp_basic, (size_t SIZE, typename T), (SIZE, T), void,
+  vec_lerp, basic::vec_lerp_basic, (size_t SIZE, typename T), (SIZE, T), void,
   (const T * pa, const T * pb, const T * pr, T t), (pa, pb, pr, t))
 
 }  // namespace vtb

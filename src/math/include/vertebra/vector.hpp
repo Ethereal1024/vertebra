@@ -316,6 +316,29 @@ public:
     return acos(dot(a, b) / (a.norm() * b.norm()));
   }
 
+  static bool equal(const Vector<SIZE, T> & a, const Vector<SIZE, T> & b)
+  {
+    return vec_equal(a.data_, b.data_);
+  }
+
+  static Vector<SIZE, T> lerp(const Vector<SIZE, T> & a, const Vector<SIZE, T> & b, T t)
+  {
+    return a.lerped_with(b, t);
+  }
+
+  static Vector<SIZE, T> project(const Vector<SIZE, T> & a, const Vector<SIZE, T> & b)
+  {
+    return b * (a.dot(b) / b.dot(b));
+  }
+
+  T dot(const Vector<SIZE, T> & o) const { return dot(*this, o); }
+  T distance_to(const Vector<SIZE, T> & o) const { return distance(*this, o); }
+  T angle_with(const Vector<SIZE, T> & o) const { return angle(*this, o); }
+  Vector<SIZE, T> project_to(const Vector<SIZE, T> & o) const { return project(*this, o); }
+
+  bool equal_to(const Vector<SIZE, T> & o) const { return equal(*this, o); }
+  bool operator==(const Vector<SIZE, T> & o) const { return equal(*this, o); }
+
   static std::string to_string(const Vector<SIZE, T> & a)
   {
     std::string str;
@@ -328,9 +351,7 @@ public:
     return str;
   }
 
-  T dot(const Vector<SIZE, T> & o) const { return dot(*this, o); }
-  T distance_to(const Vector<SIZE, T> & o) const { return distance(*this, o); }
-  T angle_with(const Vector<SIZE, T> & o) const { return angle(*this, o); }
+  std::string to_string() { return to_string(*this); }
 
 protected:
   T data_[SIZE];
