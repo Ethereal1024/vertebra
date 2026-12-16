@@ -2,6 +2,7 @@
 
 #include <cstddef>
 
+namespace vtb {
 template <size_t SIZE, typename T>
 class VectorView : public VectorBase<SIZE, T, VectorView<SIZE, T>> {
     using Base = VectorBase<SIZE, T, VectorView>;
@@ -16,3 +17,26 @@ public:
 protected:
     T* data_ptr_;
 };
+
+template <typename T>
+using Vector2View = VectorView<2, T>;
+
+template <typename T>
+using Vector3View = VectorView<3, T>;
+
+template <typename T>
+using Vector4View = VectorView<4, T>;
+
+using Vector2fView = Vector2View<float>;
+using Vector3fView = Vector3View<float>;
+using Vector4fView = Vector4View<float>;
+
+using Vector2dView = Vector2View<double>;
+using Vector3dView = Vector3View<double>;
+using Vector4dView = Vector4View<double>;
+
+using Vector2iView = Vector2View<int>;
+using Vector3iView = Vector3View<int>;
+using Vector4iView = Vector4View<int>;
+
+}

@@ -4,26 +4,6 @@
 namespace vtb {
 
 template <size_t SIZE, typename T, typename Derived>
-Derived& VectorBase<SIZE, T, Derived>::derived() {
-    return static_cast<Derived&>(*this);
-}
-
-template <size_t SIZE, typename T, typename Derived>
-const Derived& VectorBase<SIZE, T, Derived>::derived() const {
-    return static_cast<const Derived&>(*this);
-}
-
-template <size_t SIZE, typename T, typename Derived>
-T* VectorBase<SIZE, T, Derived>::data() {
-    return derived().data_impl();
-}
-
-template <size_t SIZE, typename T, typename Derived>
-const T* VectorBase<SIZE, T, Derived>::data() const {
-    return derived().data_impl();
-}
-
-template <size_t SIZE, typename T, typename Derived>
 T& VectorBase<SIZE, T, Derived>::operator[](size_t index) {
     return data()[index];
 }

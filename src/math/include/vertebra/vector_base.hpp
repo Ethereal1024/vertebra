@@ -13,13 +13,12 @@
 namespace vtb {
 
 template <size_t SIZE, typename T, typename Derived>
-class VectorBase {
-public:
-    Derived& derived();
-    const Derived& derived() const;
+class VectorBase : public VectorGeometry<SIZE, T, Derived> {
+    using VecGeo = VectorGeometry<SIZE, T, Derived>;
 
-    T* data();
-    const T* data() const;
+public:
+    using VecGeo::data;
+    using VecGeo::derived;
 
     T& operator[](size_t index);
     const T& operator[](size_t index) const;
@@ -91,7 +90,8 @@ public:
     static Vector<SIZE, T> project(const VectorBase<SIZE, T, Lhs>& a,
                                    const VectorBase<SIZE, T, Rhs>& b);
     template <typename Lhs, typename Rhs>
-    static void copy(const VectorBase<SIZE, T, Lhs>& a, VectorBase<SIZE, T, Rhs>& b);
+    static void copy(const VectorBase<SIZE, T, Lhs>& a,
+                     VectorBase<SIZE, T, Rhs>& b);
     template <typename Other>
     static Vector<SIZE, T> copy_from(const VectorBase<SIZE, T, Other>& o);
 

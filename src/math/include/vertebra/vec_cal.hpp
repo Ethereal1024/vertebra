@@ -204,8 +204,8 @@ template <typename T>
 void vec_rotate_2d(const T* pa, T angle, T* pr) {
     const T c = vtb::cos(angle);
     const T s = vtb::sin(angle);
-    pr[0] = c * a[0] - s * a[1];
-    pr[1] = s * a[0] + c * a[1];
+    pr[0] = c * pa[0] - s * pa[1];
+    pr[1] = s * pa[0] + c * pa[1];
 }
 
 }  // namespace basic

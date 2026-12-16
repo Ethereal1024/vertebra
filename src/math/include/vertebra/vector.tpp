@@ -22,7 +22,7 @@ Vector<SIZE, T>::Vector(const T* data_ptr) {
 template <size_t SIZE, typename T>
 template <typename Other>
 Vector<SIZE, T>::Vector(const VectorBase<SIZE, T, Other>& other) {
-    vec_copy<SIZE>(data_ptr, data());
+    vec_copy<SIZE>(other.data(), data());
 }
 
 template <size_t SIZE, typename T>
@@ -35,7 +35,7 @@ Vector<SIZE, T>& Vector<SIZE, T>::operator=(
 template <size_t SIZE, typename T>
 template <typename... Args>
 Vector<SIZE, T>::Vector(T first, Args... rest)
-    : data_mem_{first, static_cast<T>(rest)...} {
+    : Storage(first, rest...) {
     static_assert(sizeof...(Args) + 1 == SIZE,
                   "Wrong number of vector elements");
 }

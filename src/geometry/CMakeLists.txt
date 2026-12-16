@@ -6,8 +6,6 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 project(geometry LANGUAGES CXX)
 
 add_library(${PROJECT_NAME} STATIC
-  src/vector2.cpp
-  src/vector3.cpp
   src/vector_geometry.cpp
 )
 
@@ -17,6 +15,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
   vtb::design
+  vtb::math
 )
 
 add_library(vtb::${PROJECT_NAME} ALIAS ${PROJECT_NAME})

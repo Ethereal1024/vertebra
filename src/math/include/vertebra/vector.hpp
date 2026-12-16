@@ -39,4 +39,27 @@ protected:
     using Storage::data_mem_;
 };
 
+template <typename T>
+using Vector2 = Vector<2, T>;
+
+template <typename T>
+using Vector3 = Vector<3, T>;
+
+template <typename T>
+using Vector4 = Vector<4, T>;
+
+using Vector2f = Vector2<float>;
+using Vector3f = Vector3<float>;
+using Vector4f = Vector4<float>;
+
+using Vector2d = Vector2<double>;
+using Vector3d = Vector3<double>;
+using Vector4d = Vector4<double>;
+
+using Vector2i = Vector2<int>;
+using Vector3i = Vector3<int>;
+using Vector4i = Vector4<int>;
+
 }  // namespace vtb
+
+#include "vector.tpp"
