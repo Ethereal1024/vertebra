@@ -184,6 +184,30 @@ void vec_fill_basic(T* pa, T s) {
     std::fill_n(pa, SIZE, s);
 }
 
+template <typename T>
+void vec_cross_basic(const T* pa, const T* pb, T* pr) {
+    const T x = pa[1] * pb[2] - pa[2] * pb[1];
+    const T y = pa[2] * pb[0] - pa[0] * pb[2];
+    const T z = pa[0] * pb[1] - pa[1] * pb[0];
+
+    pr[0] = x;
+    pr[1] = y;
+    pr[2] = z;
+}
+
+template <typename T>
+T vec_cross_2d_basic(const T* pa, const T* pb) {
+    return pa[0] * pb[1] - pa[1] * pb[0];
+}
+
+template <typename T>
+void vec_rotate_2d(const T* pa, T angle, T* pr) {
+    const T c = vtb::cos(angle);
+    const T s = vtb::sin(angle);
+    pr[0] = c * a[0] - s * a[1];
+    pr[1] = s * a[0] + c * a[1];
+}
+
 }  // namespace basic
 
 #define VTB_MAKE_BASIC_VEC_ABR(target_name, impl_func)                 \
@@ -200,6 +224,7 @@ VTB_MAKE_BASIC_VEC_ABR(vec_or, basic::vec_or_basic)
 VTB_MAKE_BASIC_VEC_ABR(vec_xor, basic::vec_xor_basic)
 VTB_MAKE_BASIC_VEC_ABR(vec_max, basic::vec_max_basic)
 VTB_MAKE_BASIC_VEC_ABR(vec_min, basic::vec_min_basic)
+// VTB_MAKE_BASIC_VEC_ABR(vec_cross, basic::vec_cross_basic)
 
 #undef VTB_MAKE_BASIC_VEC_ABR
 
@@ -230,6 +255,7 @@ VTB_MAKE_BASIC_VEC_AB(vec_mse, basic::vec_mse_basic)
 VTB_MAKE_BASIC_VEC_AB(vec_eclidist, basic::vec_eclidist_basic)
 VTB_MAKE_BASIC_VEC_AB(vec_equal, basic::vec_equal_basic)
 VTB_MAKE_BASIC_VEC_AB(vec_copy, basic::vec_copy_basic)
+// VTB_MAKE_BASIC_VEC_AB(vec_cross_2d, basic::vec_cross_2d_basic)
 
 #undef VTB_MAKE_BASIC_VEC_AB
 
@@ -257,5 +283,14 @@ VTB_MAKE_BASIC(vec_lerp, basic::vec_lerp_basic, (size_t SIZE, typename T),
 
 VTB_MAKE_BASIC(vec_fill, basic::vec_fill_basic, (size_t SIZE, typename T),
                (SIZE, T), void, (T * pa, T s), (pa, s))
+
+VTB_MAKE_BASIC(vec_cross, basic::vec_cross_basic, (typename T), (T), void,
+               (const T* pa, const T* pb, T* pr), (pa, pb, pr))
+
+VTB_MAKE_BASIC(vec_cross_2d, basic::vec_cross_2d_basic, (typename T), (T), T,
+               (const T* pa, const T* pb), (pa, pb))
+
+VTB_MAKE_BASIC(vec_rotate_2d, basic::vec_rotate_2d, (typename T), (T), void,
+               (const T* pa, T angle, T* pr), (pa, angle, pr))
 
 }  // namespace vtb

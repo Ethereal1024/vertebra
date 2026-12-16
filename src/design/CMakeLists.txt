@@ -7,6 +7,8 @@ project(design LANGUAGES CXX)
 
 add_library(${PROJECT_NAME} STATIC
   src/singleton.cpp
+  src/crtp.cpp
+  src/data_access.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC

@@ -8,11 +8,9 @@
 
 #include "vertebra/defs.hpp"
 #include "vertebra/math.hpp"
+#include "vertebra/vector_geometry.hpp"
 
 namespace vtb {
-
-template <size_t SIZE, typename T>
-class Vector;
 
 template <size_t SIZE, typename T, typename Derived>
 class VectorBase {

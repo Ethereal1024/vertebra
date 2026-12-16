@@ -8,6 +8,7 @@ project(geometry LANGUAGES CXX)
 add_library(${PROJECT_NAME} STATIC
   src/vector2.cpp
   src/vector3.cpp
+  src/vector_geometry.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
