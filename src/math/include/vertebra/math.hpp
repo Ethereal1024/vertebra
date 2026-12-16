@@ -2,6 +2,7 @@
 
 #include <cmath>
 #include <cstdlib>
+#include <string>
 
 #include "vertebra/defs.hpp"
 #include "vertebra/overridable.hpp"
@@ -45,6 +46,7 @@ VTB_BASIC_MATH_WRAP_V(tan)
 VTB_BASIC_MATH_WRAP_V(asin)
 VTB_BASIC_MATH_WRAP_V(acos)
 VTB_BASIC_MATH_WRAP_V(atan)
+VTB_BASIC_MATH_WRAP_V(to_string)
 
 #undef VTB_BASIC_MATH_WRAP_AB
 

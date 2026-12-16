@@ -9,6 +9,8 @@ add_library(${PROJECT_NAME} STATIC
   src/math.cpp
   src/vector.cpp
   src/vec_cal.cpp
+  src/vector_base.cpp
+  src/vector_storage.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
