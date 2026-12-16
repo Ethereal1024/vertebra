@@ -181,7 +181,7 @@ void vec_copy_basic(const T* pa, T* pb) {
 
 template <size_t SIZE, typename T>
 void vec_fill_basic(T* pa, T s) {
-    std::fill_n(pa, SIZE, s)
+    std::fill_n(pa, SIZE, s);
 }
 
 }  // namespace basic

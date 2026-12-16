@@ -94,6 +94,8 @@ public:
                                    const VectorBase<SIZE, T, Rhs>& b);
     template <typename Lhs, typename Rhs>
     static void copy(const VectorBase<SIZE, T, Lhs>& a, VectorBase<SIZE, T, Rhs>& b);
+    template <typename Other>
+    static Vector<SIZE, T> copy_from(const VectorBase<SIZE, T, Other>& o);
 
     template <typename Other>
     T dot(const VectorBase<SIZE, T, Other>& o) const;
@@ -136,6 +138,9 @@ public:
     VectorBase& operator&=(T s);
     VectorBase& operator|=(T s);
     VectorBase& operator^=(T s);
+
+    template <typename Other>
+    VectorBase& copy_from(const VectorBase<SIZE, T, Other>& o);
 
     VectorBase& clamp(T lo, T hi);
     VectorBase& abs_inplace();

@@ -25,11 +25,12 @@ public:
     template <typename Other>
     Vector(const VectorBase<SIZE, T, Other>& other);
 
-    Vector& operator=(const VectorBase<SIZE, T>& view);
+    template <typename Other>
+    Vector& operator=(const VectorBase<SIZE, T, Other>& other);
 
-    static Vector zero();
-    static Vector ones();
     static Vector constant(T value);
+    static Vector zeros();
+    static Vector ones();
 
     template <size_t INDEX>
     static Vector unit();

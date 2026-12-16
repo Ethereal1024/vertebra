@@ -296,6 +296,15 @@ void VectorBase<SIZE, T, Derived>::copy(const VectorBase<SIZE, T, Lhs>& a,
 
 template <size_t SIZE, typename T, typename Derived>
 template <typename Other>
+Vector<SIZE, T> VectorBase<SIZE, T, Derived>::copy_from(
+    const VectorBase<SIZE, T, Other>& o) {
+    Vector<SIZE, T> v;
+    vec_copy<SIZE>(o.data(), v.data());
+    return v;
+}
+
+template <size_t SIZE, typename T, typename Derived>
+template <typename Other>
 T VectorBase<SIZE, T, Derived>::dot(const VectorBase<SIZE, T, Other>& o) const {
     return dot(*this, o);
 }
@@ -455,6 +464,14 @@ VectorBase<SIZE, T, Derived>& VectorBase<SIZE, T, Derived>::operator|=(T s) {
 template <size_t SIZE, typename T, typename Derived>
 VectorBase<SIZE, T, Derived>& VectorBase<SIZE, T, Derived>::operator^=(T s) {
     vec_xor<SIZE>(data(), s, data());
+    return *this;
+}
+
+template <size_t SIZE, typename T, typename Derived>
+template <typename Other>
+VectorBase<SIZE, T, Derived>& VectorBase<SIZE, T, Derived>::copy_from(
+    const VectorBase<SIZE, T, Other>& o) {
+    copy(o.data(), data());
     return *this;
 }
 
