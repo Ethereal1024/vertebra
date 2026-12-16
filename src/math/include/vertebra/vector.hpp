@@ -95,6 +95,21 @@ protected:
 template <size_t SIZE, typename T>
 class Vector : public VectorView<SIZE, T> {
 public:
+    Vector() = default;
+    Vector(const T* data_ptr);
+    Vector(const Vector& other);
+    Vector(const VectorView<SIZE, T>& view);
+
+    Vector<SIZE, T>& operator=(const Vector& other);
+    Vector<SIZE, T>& operator=(const VectorView<SIZE, T>& view);
+
+    static Vector<SIZE, T> zero();
+    static Vector<SIZE, T> ones();
+    static Vector<SIZE, T> constant(T value);
+
+    template<size_t INDEX>
+    static Vector<SIZE, T> unit();
+    
     Vector<SIZE, T>& operator+=(const VectorView<SIZE, T>& o);
     Vector<SIZE, T>& operator-=(const VectorView<SIZE, T>& o);
     Vector<SIZE, T>& operator*=(const VectorView<SIZE, T>& o);
@@ -123,3 +138,5 @@ protected:
 };
 
 }  // namespace vtb
+
+#include "vertebra/vector.tpp"
