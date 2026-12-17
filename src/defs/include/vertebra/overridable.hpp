@@ -52,11 +52,11 @@ struct OvrdFlag_
   input_args, id)                                                                        \
   VTB_MAKE_BASIC_XX(target_name, impl_func, result_type, id)
 
-#define VTB_MAKE_OVRD(...) VTB_CAT(VTB_MAKE_OVRD_, VTB_ARG_9(__VA_ARGS__, ID, NONE))(__VA_ARGS__)
+#define VTB_MAKE_OVRD(...) VTB_CAT(VTB_MAKE_OVRD_, VTB_ARG_10(__VA_ARGS__, ID, NONE))(__VA_ARGS__)
 
 #define VTB_MAKE_OVRD_NONE(                                                                     \
-  target_name, impl_func, template_arg_defs, template_args, result_type, input_arg_defs,        \
-  input_args)                                                                                   \
+  target_name, impl_func, template_arg_defs, template_args, basic_template_args, result_type,   \
+  input_arg_defs, input_args)                                                                   \
   VTB_MAKE_OVRD_ID(                                                                             \
     target_name, impl_func, template_arg_defs, template_args, basic_template_args, result_type, \
     input_arg_defs, input_args, 5cfc90)
@@ -149,40 +149,40 @@ struct OvrdFlag_
       VTB_UNPAREN input_args);                                                                  \
   }                                                                                             \
                                                                                                 \
-  result_type target_name(VTB_UNPAREN input_arg_defs)                                           \
+  inline result_type target_name(VTB_UNPAREN input_arg_defs)                                           \
   {                                                                                             \
     return Gbr##id##target_name##_select(VTB_UNPAREN input_args, vtb::ovrd_::OvrdFlag_{});      \
   }
 
-#define VTB_MAKE_BASIC_TX(                                                        \
-  target_name, impl_func, template_arg_defs, template_args, result_type, id)      \
-  template <VTB_UNPAREN template_arg_defs, typename OVRD_FLAG>                    \
-  struct Gbr##id##target_name##Basic_                                             \
-  {                                                                               \
-    static result_type Gbr##id##target_name##_impl()                              \
-    {                                                                             \
-      return impl_func<VTB_UNPAREN template_args>();                              \
-    }                                                                             \
-  };                                                                              \
-                                                                                  \
-  template <VTB_UNPAREN template_arg_defs, typename OVRD_FLAG>                    \
-  struct Gbr##id##target_name##Ovrd_                                              \
-  : Gbr##id##target_name##Basic_<VTB_UNPAREN template_args, OVRD_FLAG>            \
-  {                                                                               \
-  };                                                                              \
-                                                                                  \
-  template <VTB_UNPAREN template_arg_defs, typename OVRD_FLAG>                    \
-  result_type Gbr##id##target_name##_select(const OVRD_FLAG & flag)               \
-  {                                                                               \
-    (void)flag;                                                                   \
-    return Gbr##id##target_name##Ovrd_<                                           \
-      VTB_UNPAREN template_args, OVRD_FLAG>::Gbr##id##target_name##_impl();       \
-  }                                                                               \
-                                                                                  \
-  template <VTB_UNPAREN template_arg_defs>                                        \
-  result_type target_name()                                                       \
-  {                                                                               \
-    return Gbr##id##target_name##_select<template_args>(vtb::ovrd_::OvrdFlag_{}); \
+#define VTB_MAKE_BASIC_TX(                                                                    \
+  target_name, impl_func, template_arg_defs, template_args, result_type, id)                  \
+  template <VTB_UNPAREN template_arg_defs, typename OVRD_FLAG>                                \
+  struct Gbr##id##target_name##Basic_                                                         \
+  {                                                                                           \
+    static result_type Gbr##id##target_name##_impl()                                          \
+    {                                                                                         \
+      return impl_func<VTB_UNPAREN template_args>();                                          \
+    }                                                                                         \
+  };                                                                                          \
+                                                                                              \
+  template <VTB_UNPAREN template_arg_defs, typename OVRD_FLAG>                                \
+  struct Gbr##id##target_name##Ovrd_                                                          \
+  : Gbr##id##target_name##Basic_<VTB_UNPAREN template_args, OVRD_FLAG>                        \
+  {                                                                                           \
+  };                                                                                          \
+                                                                                              \
+  template <VTB_UNPAREN template_arg_defs, typename OVRD_FLAG>                                \
+  result_type Gbr##id##target_name##_select(const OVRD_FLAG & flag)                           \
+  {                                                                                           \
+    (void)flag;                                                                               \
+    return Gbr##id##target_name##Ovrd_<                                                       \
+      VTB_UNPAREN template_args, OVRD_FLAG>::Gbr##id##target_name##_impl();                   \
+  }                                                                                           \
+                                                                                              \
+  template <VTB_UNPAREN template_arg_defs>                                                    \
+  result_type target_name()                                                                   \
+  {                                                                                           \
+    return Gbr##id##target_name##_select<VTB_UNPAREN template_args>(vtb::ovrd_::OvrdFlag_{}); \
   }
 
 #define VTB_MAKE_BASIC_XX(target_name, impl_func, result_type, id)                \
@@ -204,7 +204,7 @@ struct OvrdFlag_
     return Gbr##id##target_name##Ovrd_<OVRD_FLAG>::Gbr##id##target_name##_impl(); \
   }                                                                               \
                                                                                   \
-  result_type target_name() { return Gbr##id##target_name##_select(vtb::ovrd_::OvrdFlag_{}); }
+  inline result_type target_name() { return Gbr##id##target_name##_select(vtb::ovrd_::OvrdFlag_{}); }
 
 #define VTB_MAKE_OVRD_TB(                                                                     \
   target_name, impl_func, template_arg_defs, template_args, basic_template_args, result_type, \
