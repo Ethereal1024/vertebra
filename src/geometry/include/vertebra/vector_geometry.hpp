@@ -47,8 +47,8 @@ public:
         return v;
     }
 
-    T& x() { return data()[0]; }
-    T& y() { return data()[1]; }
+    T& coord_x() { return data()[0]; }
+    T& coord_y() { return data()[1]; }
 };
 
 template <typename T, typename Derived>
@@ -74,9 +74,24 @@ public:
         return v;
     }
 
-    T& x() { return data()[0]; }
-    T& y() { return data()[1]; }
-    T& z() { return data()[2]; }
+    T& coord_x() { return data()[0]; }
+    T& coord_y() { return data()[1]; }
+    T& coord_z() { return data()[2]; }
 };
+
+template <typename T, typename Derived>
+class VectorGeometry<4, T, Derived> : public DataAccess<T, Derived> {
+    using Access = DataAccess<T, Derived>;
+
+public:
+    using Access::data;
+    using Access::derived;
+
+    T& coord_x() { return data()[0]; }
+    T& coord_y() { return data()[1]; }
+    T& coord_z() { return data()[2]; }
+    T& coord_w() { return data()[3]; }
+};
+
 
 }  // namespace vtb

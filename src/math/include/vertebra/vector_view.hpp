@@ -1,10 +1,13 @@
 #pragma once
 
 #include <cstddef>
+#include "vertebra/vector_base.hpp"
+#include "vertebra/vector_view_access.hpp"
 
 namespace vtb {
 template <size_t SIZE, typename T>
-class VectorView : public VectorBase<SIZE, T, VectorView<SIZE, T>> {
+class VectorView : public VectorBase<SIZE, T, VectorView<SIZE, T>>,
+                   public VectorViewAccess<SIZE, T> {
     using Base = VectorBase<SIZE, T, VectorView>;
 
 public:
@@ -39,4 +42,4 @@ using Vector2iView = Vector2View<int>;
 using Vector3iView = Vector3View<int>;
 using Vector4iView = Vector4View<int>;
 
-}
+}  // namespace vtb

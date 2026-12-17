@@ -58,6 +58,11 @@ Vector<SIZE, T> Vector<SIZE, T>::ones() {
 }
 
 template <size_t SIZE, typename T>
+VectorView<SIZE, T> Vector<SIZE, T>::map(T* ptr) {
+    return VectorView<SIZE, T>(ptr);
+}
+
+template <size_t SIZE, typename T>
 template <size_t INDEX>
 Vector<SIZE, T> Vector<SIZE, T>::unit() {
     Vector<SIZE, T> z = zeros();

@@ -1,5 +1,7 @@
 #include "vertebra/vec_cal.hpp"
 #include "vertebra/vector_base.hpp"
+#include <sstream>
+#include <iomanip>
 
 namespace vtb {
 
@@ -332,15 +334,11 @@ bool VectorBase<SIZE, T, Derived>::operator==(
 }
 
 template <size_t SIZE, typename T, typename Derived>
-std::string to_string(const VectorBase<SIZE, T, Derived>& a) {
-    std::string str;
-    str += "(";
-    for (size_t i = 0; i < SIZE; ++i) {
-        if (i != 0) str += ", ";
-        str += vtb::to_string(a.data()[i]);
-    }
-    str += ")";
-    return str;
+std::string to_string(const VectorBase<SIZE, T, Derived>& a, int precision) {
+    std::ostringstream oss;
+    oss << std::fixed << std::setprecision(precision);
+    oss << a;
+    return oss.str();
 }
 
 template <size_t SIZE, typename T, typename Derived>
@@ -490,6 +488,22 @@ VectorBase<SIZE, T, Derived>& VectorBase<SIZE, T, Derived>::mix_with(
     const VectorBase<SIZE, T, Other>& o, T t) {
     vec_lerp<SIZE>(data(), o.data(), data(), t);
     return *this;
+}
+
+template <size_t SIZE, typename T, typename Derived>
+Vector<SIZE, T> operator*(T s, const VectorBase<SIZE, T, Derived>& a) {
+    return a * s;
+}
+
+template <size_t SIZE, typename T, typename Derived>
+std::ostream& operator<<(std::ostream& os,
+                         const VectorBase<SIZE, T, Derived>& v) {
+    os << '(';
+    for (size_t i = 0; i < SIZE; ++i) {
+        if (i != 0) os << ", ";
+        os << v[i];
+    }
+    return os << ')';
 }
 
 }  // namespace vtb

@@ -11,6 +11,8 @@ add_library(${PROJECT_NAME} STATIC
   src/vec_cal.cpp
   src/vector_base.cpp
   src/vector_storage.cpp
+  src/vector_view.cpp
+  src/vector_view_access.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC

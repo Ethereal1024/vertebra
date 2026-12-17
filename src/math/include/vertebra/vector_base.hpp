@@ -147,11 +147,27 @@ public:
 
     template <typename Other>
     VectorBase& mix_with(const VectorBase<SIZE, T, Other>& o, T t);
+
+protected:
+    VectorBase() = default;
+    VectorBase(const VectorBase&) = default;
+    VectorBase(VectorBase&&) = default;
+
+    VectorBase& operator=(const VectorBase&) = default;
+    VectorBase& operator=(VectorBase&&) = default;
+
+    ~VectorBase() = default;
 };
 
 template <size_t SIZE, typename T, typename Derived>
-std::string to_string(
-    const VectorBase<SIZE, T, Derived>& a);
+std::string to_string(const VectorBase<SIZE, T, Derived>& a, int precision = 6);
+
+template <size_t SIZE, typename T, typename Derived>
+Vector<SIZE, T> operator*(T s, const VectorBase<SIZE, T, Derived>& a);
+
+template <size_t SIZE, typename T, typename Derived>
+std::ostream& operator<<(std::ostream& os,
+                         const VectorBase<SIZE, T, Derived>& v);
 
 }  // namespace vtb
 
