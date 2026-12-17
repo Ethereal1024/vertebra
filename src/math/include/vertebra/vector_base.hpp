@@ -111,7 +111,7 @@ public:
     template <typename Other>
     bool operator==(const VectorBase<SIZE, T, Other>& o) const;
 
-    std::string to_string() const;
+    std::string to_string(int precision = 6) const;
 
     template <typename Other>
     VectorBase& operator+=(const VectorBase<SIZE, T, Other>& o);

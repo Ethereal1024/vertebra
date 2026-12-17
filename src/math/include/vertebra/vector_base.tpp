@@ -1,7 +1,8 @@
+#include <iomanip>
+#include <sstream>
+
 #include "vertebra/vec_cal.hpp"
 #include "vertebra/vector_base.hpp"
-#include <sstream>
-#include <iomanip>
 
 namespace vtb {
 
@@ -342,8 +343,8 @@ std::string to_string(const VectorBase<SIZE, T, Derived>& a, int precision) {
 }
 
 template <size_t SIZE, typename T, typename Derived>
-std::string VectorBase<SIZE, T, Derived>::to_string() const {
-    return vtb::to_string<SIZE>(*this);
+std::string VectorBase<SIZE, T, Derived>::to_string(int precision) const {
+    return vtb::to_string<SIZE>(*this, precision);
 }
 
 template <size_t SIZE, typename T, typename Derived>
