@@ -111,7 +111,6 @@ public:
     template <typename Other>
     bool operator==(const VectorBase<SIZE, T, Other>& o) const;
 
-    static std::string to_string(const VectorBase& a);
     std::string to_string() const;
 
     template <typename Other>
@@ -149,6 +148,10 @@ public:
     template <typename Other>
     VectorBase& mix_with(const VectorBase<SIZE, T, Other>& o, T t);
 };
+
+template <size_t SIZE, typename T, typename Derived>
+std::string to_string<VectorBase<SIZE, T, Derived>>(
+    const VectorBase<SIZE, T, Derived>& a);
 
 }  // namespace vtb
 

@@ -332,8 +332,7 @@ bool VectorBase<SIZE, T, Derived>::operator==(
 }
 
 template <size_t SIZE, typename T, typename Derived>
-std::string VectorBase<SIZE, T, Derived>::to_string(
-    const VectorBase<SIZE, T, Derived>& a) {
+std::string to_string(const VectorBase<SIZE, T, Derived>& a) {
     std::string str;
     str += "(";
     for (size_t i = 0; i < SIZE; ++i) {
