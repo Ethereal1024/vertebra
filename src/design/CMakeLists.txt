@@ -6,9 +6,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 project(design LANGUAGES CXX)
 
 add_library(${PROJECT_NAME} STATIC
-  src/singleton.cpp
-  src/crtp.cpp
-  src/data_access.cpp
+  src/design.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
