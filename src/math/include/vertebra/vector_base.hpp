@@ -150,7 +150,7 @@ public:
 };
 
 template <size_t SIZE, typename T, typename Derived>
-std::string to_string<VectorBase<SIZE, T, Derived>>(
+std::string to_string(
     const VectorBase<SIZE, T, Derived>& a);
 
 }  // namespace vtb
