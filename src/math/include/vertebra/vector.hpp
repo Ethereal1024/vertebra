@@ -39,13 +39,13 @@ protected:
     using Storage::data_mem_;
 };
 
-template <typename T>
+template <typename T = float>
 using Vector2 = Vector<2, T>;
 
-template <typename T>
+template <typename T = float>
 using Vector3 = Vector<3, T>;
 
-template <typename T>
+template <typename T = float>
 using Vector4 = Vector<4, T>;
 
 using Vector2f = Vector2<float>;
