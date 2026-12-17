@@ -345,7 +345,7 @@ std::string to_string(const VectorBase<SIZE, T, Derived>& a) {
 
 template <size_t SIZE, typename T, typename Derived>
 std::string VectorBase<SIZE, T, Derived>::to_string() const {
-    return to_string(*this);
+    return vtb::to_string<SIZE>(*this);
 }
 
 template <size_t SIZE, typename T, typename Derived>

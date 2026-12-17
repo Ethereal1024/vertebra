@@ -7,3 +7,4 @@
 #include "vertebra/pid.hpp"
 #include "vertebra/singleton.hpp"
 #include "vertebra/square_wave_generator.hpp"
+#include "vertebra/vector.hpp"

@@ -23,6 +23,21 @@ void apply_element_wise(const T* pa, T* pr, F fn) {
     for (size_t i = 0; i < SIZE; ++i) pr[i] = fn(pa[i]);
 }
 
+template <size_t SIZE, typename T>
+T vec_sum(const T* pa);
+
+template <size_t SIZE, typename T>
+T vec_dot(const T* pa, const T* pb);
+
+template <size_t SIZE, typename T>
+T vec_sub(const T* pa);
+
+template <size_t SIZE, typename T>
+T vec_sqr_norm(const T* pa);
+
+template <size_t SIZE, typename T>
+T vec_norm(const T* pa);
+
 namespace basic {
 
 #define VTB_VEC_ELEMENT_OPT(opt_name, elem_opt)                               \
@@ -118,21 +133,6 @@ T vec_min_elem_basic(const T* pa) {
         if (pa[i] < m) m = pa[i];
     return m;
 }
-
-template <size_t SIZE, typename T>
-T vec_sum(const T* pa);
-
-template <size_t SIZE, typename T>
-T vec_dot(const T* pa);
-
-template <size_t SIZE, typename T>
-T vec_sub(const T* pa);
-
-template <size_t SIZE, typename T>
-T vec_sqr_norm(const T* pa);
-
-template <size_t SIZE, typename T>
-T vec_norm(const T* pa);
 
 template <size_t SIZE, typename T>
 T vec_mean_basic(const T* pa) {
