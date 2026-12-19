@@ -111,6 +111,18 @@ void vec_abs_basic(const T * pa, T * pr)
 }
 
 template <size_t SIZE, typename T>
+void vec_madd_basic(const T * pa, const T * pb, T * pr)
+{
+  for (size_t i = 0; i < SIZE; ++i) pr[i] += pa[i] * pb[i];
+}
+
+template <size_t SIZE, typename T>
+void vec_madd_basic(const T * pa, T s, T * pr)
+{
+  for (size_t i = 0; i < SIZE; ++i) pr[i] += pa[i] * s;
+}
+
+template <size_t SIZE, typename T>
 void vec_max_basic(const T * pa, const T * pb, T * pr)
 {
   apply_element_wise<SIZE>(pa, pb, pr, [](T p, T q) { return max(p, q); });
@@ -259,7 +271,7 @@ VTB_MAKE_BASIC_VEC_ABR(vec_or, basic::vec_or_basic)
 VTB_MAKE_BASIC_VEC_ABR(vec_xor, basic::vec_xor_basic)
 VTB_MAKE_BASIC_VEC_ABR(vec_max, basic::vec_max_basic)
 VTB_MAKE_BASIC_VEC_ABR(vec_min, basic::vec_min_basic)
-// VTB_MAKE_BASIC_VEC_ABR(vec_cross, basic::vec_cross_basic)
+VTB_MAKE_BASIC_VEC_ABR(vec_madd, basic::vec_madd_basic)
 
 #undef VTB_MAKE_BASIC_VEC_ABR
 
@@ -277,6 +289,7 @@ VTB_MAKE_BASIC_VEC_ASR(vec_or, basic::vec_or_basic)
 VTB_MAKE_BASIC_VEC_ASR(vec_xor, basic::vec_xor_basic)
 VTB_MAKE_BASIC_VEC_ASR(vec_max, basic::vec_max_basic)
 VTB_MAKE_BASIC_VEC_ASR(vec_min, basic::vec_min_basic)
+VTB_MAKE_BASIC_VEC_ASR(vec_madd, basic::vec_madd_basic)
 
 #undef VTB_MAKE_BASIC_VEC_ASR
 

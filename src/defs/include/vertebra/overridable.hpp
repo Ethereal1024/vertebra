@@ -7,8 +7,7 @@ namespace vtb
 namespace ovrd_
 {
 struct OvrdFlag_
-{
-};
+{};
 }  // namespace ovrd_
 }  // namespace vtb
 
@@ -108,8 +107,7 @@ struct OvrdFlag_
   template <VTB_UNPAREN template_arg_defs, typename OVRD_FLAG>                                    \
   struct Gbr##id##target_name##Ovrd_                                                              \
   : Gbr##id##target_name##Basic_<VTB_UNPAREN template_args, OVRD_FLAG>                            \
-  {                                                                                               \
-  };                                                                                              \
+  {};                                                                                             \
                                                                                                   \
   template <VTB_UNPAREN template_arg_defs, typename OVRD_FLAG>                                    \
   result_type Gbr##id##target_name##_select(VTB_UNPAREN input_arg_defs, const OVRD_FLAG & flag)   \
@@ -138,8 +136,7 @@ struct OvrdFlag_
                                                                                                 \
   template <typename OVRD_FLAG>                                                                 \
   struct Gbr##id##target_name##Ovrd_ : Gbr##id##target_name##Basic_<OVRD_FLAG>                  \
-  {                                                                                             \
-  };                                                                                            \
+  {};                                                                                           \
                                                                                                 \
   template <typename OVRD_FLAG>                                                                 \
   result_type Gbr##id##target_name##_select(VTB_UNPAREN input_arg_defs, const OVRD_FLAG & flag) \
@@ -149,7 +146,7 @@ struct OvrdFlag_
       VTB_UNPAREN input_args);                                                                  \
   }                                                                                             \
                                                                                                 \
-  inline result_type target_name(VTB_UNPAREN input_arg_defs)                                           \
+  inline result_type target_name(VTB_UNPAREN input_arg_defs)                                    \
   {                                                                                             \
     return Gbr##id##target_name##_select(VTB_UNPAREN input_args, vtb::ovrd_::OvrdFlag_{});      \
   }
@@ -168,8 +165,7 @@ struct OvrdFlag_
   template <VTB_UNPAREN template_arg_defs, typename OVRD_FLAG>                                \
   struct Gbr##id##target_name##Ovrd_                                                          \
   : Gbr##id##target_name##Basic_<VTB_UNPAREN template_args, OVRD_FLAG>                        \
-  {                                                                                           \
-  };                                                                                          \
+  {};                                                                                         \
                                                                                               \
   template <VTB_UNPAREN template_arg_defs, typename OVRD_FLAG>                                \
   result_type Gbr##id##target_name##_select(const OVRD_FLAG & flag)                           \
@@ -194,8 +190,7 @@ struct OvrdFlag_
                                                                                   \
   template <typename OVRD_FLAG>                                                   \
   struct Gbr##id##target_name##Ovrd_ : Gbr##id##target_name##Basic_<OVRD_FLAG>    \
-  {                                                                               \
-  };                                                                              \
+  {};                                                                             \
                                                                                   \
   template <typename OVRD_FLAG>                                                   \
   result_type Gbr##id##target_name##_select(const OVRD_FLAG & flag)               \
@@ -204,7 +199,10 @@ struct OvrdFlag_
     return Gbr##id##target_name##Ovrd_<OVRD_FLAG>::Gbr##id##target_name##_impl(); \
   }                                                                               \
                                                                                   \
-  inline result_type target_name() { return Gbr##id##target_name##_select(vtb::ovrd_::OvrdFlag_{}); }
+  inline result_type target_name()                                                \
+  {                                                                               \
+    return Gbr##id##target_name##_select(vtb::ovrd_::OvrdFlag_{});                \
+  }
 
 #define VTB_MAKE_OVRD_TB(                                                                     \
   target_name, impl_func, template_arg_defs, template_args, basic_template_args, result_type, \

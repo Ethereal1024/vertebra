@@ -12,6 +12,7 @@ add_subdirectory(src/math)
 add_subdirectory(src/defs)
 add_subdirectory(src/geometry)
 add_subdirectory(src/tools)
+add_subdirectory(src/matrix)
 
 add_library(${PROJECT_NAME} STATIC
   src/vertebra.cpp
@@ -29,4 +30,5 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
   vtb::defs
   vtb::geometry
   vtb::tools
+  vtb::matrix
 )
