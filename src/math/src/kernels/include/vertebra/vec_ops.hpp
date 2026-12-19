@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cstddef>
 
-#include "vertebra/math.hpp"
+#include "vertebra/scalar_ops.hpp"
 #include "vertebra/overridable.hpp"
 
 namespace vtb
@@ -213,9 +213,9 @@ bool vec_equal_basic(const T * pa, const T * pb)
 }
 
 template <size_t SIZE, typename T>
-void vec_copy_basic(const T * pa, T * pb)
+void vec_copy_basic(const T * pa, T * pr)
 {
-  std::copy_n(pa, SIZE, pb);
+  std::copy_n(pa, SIZE, pr);
 }
 
 template <size_t SIZE, typename T>

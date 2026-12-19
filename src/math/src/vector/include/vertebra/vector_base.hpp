@@ -7,7 +7,7 @@
 #include <string>
 
 #include "vertebra/defs.hpp"
-#include "vertebra/math.hpp"
+#include "vertebra/scalar_ops.hpp"
 #include "vertebra/vector_geometry.hpp"
 
 namespace vtb {

@@ -5,9 +5,12 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 project(math LANGUAGES CXX)
 
+add_subdirectory(src/kernels)
+add_subdirectory(src/vector)
+add_subdirectory(src/matrix)
+
 add_library(${PROJECT_NAME} STATIC
   src/math.cpp
-  src/vector.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
@@ -15,8 +18,10 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 )
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
-  vtb::defs
-  vtb::geometry
+  vtb::kernels
+  vtb::vector
+  vtb::matrix
+  vtb::design
 )
 
 add_library(vtb::${PROJECT_NAME} ALIAS ${PROJECT_NAME})

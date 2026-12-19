@@ -1,7 +1,7 @@
 #include <iomanip>
 #include <sstream>
 
-#include "vertebra/vec_cal.hpp"
+#include "vertebra/vec_ops.hpp"
 #include "vertebra/vector_base.hpp"
 
 namespace vtb {

@@ -3,7 +3,7 @@
 #include <cstddef>
 
 #include "vertebra/data_access.hpp"
-#include "vertebra/vec_cal.hpp"
+#include "vertebra/vec_ops.hpp"
 
 namespace vtb {
 

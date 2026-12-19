@@ -3,10 +3,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-project(geometry LANGUAGES CXX)
+project(vector LANGUAGES CXX)
 
 add_library(${PROJECT_NAME} STATIC
-  src/vector_geometry.cpp
+  src/vector.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC
@@ -14,8 +14,9 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 )
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
+  vtb::defs
+  vtb::kernels
   vtb::design
-  vtb::math
 )
 
 add_library(vtb::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
