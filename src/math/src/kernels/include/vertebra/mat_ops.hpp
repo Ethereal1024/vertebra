@@ -6,6 +6,16 @@
 
 namespace vtb
 {
+
+template <size_t M, size_t K, size_t N, typename T>
+void mat_mul_rr(const T * pa, const T * pb, T * __restrict__ pr);
+
+template <size_t M, size_t K, size_t N, typename T>
+void mat_mul_cr(const T * pa, const T * pb, T * __restrict__ pr);
+
+template <size_t M, size_t K, size_t N, typename T>
+void mat_mul_rc(const T * pa, const T * pb, T * __restrict__ pr);
+
 namespace basic
 {
 
@@ -19,6 +29,7 @@ namespace basic
 VTB_MAT_OPT_FROM_VEC_ABR(mat_add_basic, vec_add)
 VTB_MAT_OPT_FROM_VEC_ABR(mat_sub_basic, vec_sub)
 VTB_MAT_OPT_FROM_VEC_ABR(mat_hadamard_basic, vec_mul)
+VTB_MAT_OPT_FROM_VEC_ABR(mat_div_basic, vec_div)
 VTB_MAT_OPT_FROM_VEC_ABR(mat_and_basic, vec_and)
 VTB_MAT_OPT_FROM_VEC_ABR(mat_or_basic, vec_or)
 VTB_MAT_OPT_FROM_VEC_ABR(mat_xor_basic, vec_xor)
@@ -37,6 +48,7 @@ VTB_MAT_OPT_FROM_VEC_ABR(mat_min_basic, vec_min)
 VTB_MAT_OPT_FROM_VEC_ABS(mat_add_basic, vec_add)
 VTB_MAT_OPT_FROM_VEC_ABS(mat_sub_basic, vec_sub)
 VTB_MAT_OPT_FROM_VEC_ABS(mat_scale_basic, vec_mul)
+VTB_MAT_OPT_FROM_VEC_ABS(mat_div_basic, vec_div)
 VTB_MAT_OPT_FROM_VEC_ABS(mat_and_basic, vec_and)
 VTB_MAT_OPT_FROM_VEC_ABS(mat_or_basic, vec_or)
 VTB_MAT_OPT_FROM_VEC_ABS(mat_xor_basic, vec_xor)
@@ -97,6 +109,49 @@ VTB_MAT_ELEMENT_OPT_T(mat_xor_t_basic, ^)
 #undef VTB_VEC_ELEMENT_OPT_T
 
 template <size_t M, size_t N, typename T>
+void mat_fill_basic(T * pa, T s)
+{
+  vec_fill<M * N>(pa, s);
+}
+
+template <size_t M, size_t N, typename T>
+bool mat_equal_basic(const T * pa, const T * pb)
+{
+  return vec_equal<M * N>(pa, pb);
+}
+
+template <size_t M, size_t N, typename T>
+bool mat_equal_t_basic(const T * pa, const T * pb)
+{
+  for (size_t i = 0; i < M; ++i)
+    for (size_t j = 0; j < N; ++j)
+      if (pa[i * N + j] != pb[j * M + i]) return false;
+
+  return true;
+}
+
+template <size_t M, size_t N, typename T>
+void mat_clamp_basic(const T * pa, T * pr, T lo, T hi)
+{
+  vec_clamp<M * N>(pa, pr, lo, hi);
+}
+
+template <size_t N, typename T>
+void mat_identity_basic(T * pr)
+{
+  vec_fill<N * N>(pr, T{});
+  for (size_t i = 0; i < N; ++i) pr[i * (N + 1)] = T(1);
+}
+
+template <size_t N, typename T>
+T mat_trace_basic(const T * pa)
+{
+  T result{};
+  for (size_t i = 0; i < N; ++i) result += pa[i * (N + 1)];
+  return result;
+}
+
+template <size_t M, size_t N, typename T>
 void mat_max_t_basic(const T * pa, const T * pb, T * pr)
 {
   apply_element_wise_t<M, N, T>(pa, pb, pr, [](T p, T q) { return max(p, q); });
@@ -136,6 +191,38 @@ void mat_mul_cr_basic(const T * pa, const T * pb, T * __restrict__ pr)
     vec_mul<N>(pb, pa[i], r);
     for (size_t k = 1; k < K; ++k) vec_madd<N>(pb + k * N, pa[i + k * M], r);
   }
+}
+
+template <size_t M, size_t K, typename T>
+void mat_vec_mul_basic(const T * pa, const T * px, T * __restrict__ pr)
+{
+  mat_mul_rc<M, K, 1>(pa, px, pr);
+}
+
+template <size_t M, size_t K, typename T>
+void mat_vec_mul_t_basic(const T * pa, const T * px, T * __restrict__ pr)
+{
+  mat_mul_cr<M, K, 1>(pa, px, pr);
+}
+
+template <size_t M, size_t N, typename T>
+void mat_transpose_basic(const T * pa, T * __restrict__ pr)
+{
+  if (M == 1 || N == 1) {
+    vec_copy<M * N>(pa, pr);
+    return;
+  }
+  for (size_t j = 0; j < N; ++j) {
+    for (size_t i = 0; i < M; ++i) {
+      pr[j * M + i] = pa[i * N + j];
+    }
+  }
+}
+
+template <size_t M, size_t N, typename T>
+void mat_outer_basic(const T * pa, const T * px, T * __restrict__ pr)
+{
+  mat_mul_rr<M, 1, N>(pa, pb, pr);
 }
 
 }  // namespace basic
