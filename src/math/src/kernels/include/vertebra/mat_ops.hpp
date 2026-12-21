@@ -114,7 +114,7 @@ void mat_mul_rr_basic(const T * pa, const T * pb, T * __restrict__ pr)
   for (size_t i = 0; i < M; ++i) {
     T * r = pr + i * N;
     vec_mul<N>(pb, pa[i * K], r);
-    for (size_t k = 1; k < K; ++k) vec_madd<N>(pb + k * N, a[k], r);
+    for (size_t k = 1; k < K; ++k) vec_madd<N>(pb + k * N, pa[i * K + k], r);
   }
 }
 
@@ -134,7 +134,7 @@ void mat_mul_cr_basic(const T * pa, const T * pb, T * __restrict__ pr)
   for (size_t i = 0; i < M; ++i) {
     T * r = pr + i * N;
     vec_mul<N>(pb, pa[i], r);
-    for (size_t k = 1; k < K; ++k) vec_madd<N>(pb + k * N, pa[k * M + i], r);
+    for (size_t k = 1; k < K; ++k) vec_madd<N>(pb + k * N, pa[i + k * M], r);
   }
 }
 
