@@ -108,7 +108,35 @@ void mat_min_t_basic(const T * pa, const T * pb, T * pr)
   apply_element_wise_t<M, N, T>(pa, pb, pr, [](T p, T q) { return min(p, q); });
 }
 
+template <size_t M, size_t K, size_t N, typename T>
+void mat_mul_rr_basic(const T * pa, const T * pb, T * __restrict__ pr)
+{
+  for (size_t i = 0; i < M; ++i) {
+    T * r = pr + i * N;
+    vec_mul<N>(pb, pa[i * K], r);
+    for (size_t k = 1; k < K; ++k) vec_madd<N>(pb + k * N, a[k], r);
+  }
+}
 
+template <size_t M, size_t K, size_t N, typename T>
+void mat_mul_rc_basic(const T * pa, const T * pb, T * __restrict__ pr)
+{
+  for (size_t i = 0; i < M; ++i) {
+    for (size_t j = 0; j < N; ++j) {
+      pr[i * N + j] = vec_dot<K>(pa + i * K, pb + j * K);
+    }
+  }
+}
+
+template <size_t M, size_t K, size_t N, typename T>
+void mat_mul_cr_basic(const T * pa, const T * pb, T * __restrict__ pr)
+{
+  for (size_t i = 0; i < M; ++i) {
+    T * r = pr + i * N;
+    vec_mul<N>(pb, pa[i], r);
+    for (size_t k = 1; k < K; ++k) vec_madd<N>(pb + k * N, pa[k * M + i], r);
+  }
+}
 
 }  // namespace basic
 }  // namespace vtb
