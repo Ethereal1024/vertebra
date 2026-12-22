@@ -220,7 +220,7 @@ void mat_transpose_basic(const T * pa, T * __restrict__ pr)
 }
 
 template <size_t M, size_t N, typename T>
-void mat_outer_basic(const T * pa, const T * px, T * __restrict__ pr)
+void mat_outer_basic(const T * pa, const T * pb, T * __restrict__ pr)
 {
   mat_mul_rr<M, 1, N>(pa, pb, pr);
 }
