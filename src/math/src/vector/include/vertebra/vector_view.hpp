@@ -17,6 +17,9 @@ class VectorView : public VectorBase<SIZE, T, VectorView<SIZE, T>>, public Vecto
 public:
   using Base::data;
 
+  VectorView(const VectorView &) = default;
+  VectorView & operator=(const VectorView &) = default;
+
   explicit VectorView(T * ptr) : data_ptr_(ptr) {}
   VectorView(Vector<SIZE, T> & vec) : data_ptr_(vec.data()) {}
   T * data_impl() { return data_ptr_; }

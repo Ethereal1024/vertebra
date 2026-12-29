@@ -47,7 +47,8 @@ void Gemm<A, B, C>::eval_load(
   const MatrixView<M, N, ValueType> & c, MatrixView<M, N, ValueType> & target)
 {
   if (c != target) {
-    if (c.same_mem_with(target)) 
+    if (c.same_mem_with(target)) target = c;
+    else *target = c;
   }
 }
 
