@@ -1,38 +1,103 @@
 #pragma once
 
+#include <type_traits>
+
 namespace vtb
 {
 
-struct Empty
+class Empty
 {};
 
-template <typename T>
+template <size_t M, size_t N, typename T>
+class MatrixView;
+
+template <typename Expr>
+class GemmCptOpr;
+
+template <size_t M, size_t N, typename T>
+class GemmCptOpr<MatrixView<M, N, T>>
+{
+  using Expr = MatrixView<M, N, T>;
+  using T = typename Expr::ValueType;
+  static constexpr size_t ROWS = Expr::ROWS;
+  static constexpr size_t COLS = Expr::COLS;
+
+public:
+  explicit GemmCptOpr(const Expr & expr) : view_(expr) {}
+  const T * data() const { return view_.data(); }
+  bool is_row_major() const { return view_.is_row_major(); }
+
+private:
+  MatrixView<M, N, T> view_;
+};
+
+template <typename A, typename B, typename C>
+class GemmCptOpr<Gemm<A, B, C>>
+{
+  using Expr = Gemm<A, B, C>;
+  using T = typename Expr::ValueType;
+  static constexpr size_t ROWS = Expr::ROWS;
+  static constexpr size_t COLS = Expr::COLS;
+
+public:
+  explicit GemmCptOpr(const Expr & expr) { expr.eval_to(buffer_mat_); }
+  const T * data() const { return buffer_mat_.data(); }
+  bool is_row_major() const { return view_.is_row_major(); }
+
+private:
+  Matrix<Expr::ROWS, Expr::COLS, T> buffer_mat_;
+};
+
+template <typename A, typename B = Empty, typename C = Empty>
 class Gemm
 {
+  static constexpr bool HAS_A = !std::is_same<A, Empty>::value;
+  static constexpr bool HAS_B = !std::is_same<B, Empty>::value;
+  static constexpr bool HAS_C = !std::is_same<C, Empty>::value;
+
+  static_assert(HAS_A == HAS_B, "A and B must coexist");
+  static_assert(HAS_A || HAS_C, "Gemm cannot be empty");
+
 public:
+  using RowSource = typename std::conditional<HAS_A, A, C>::type;
+  using ColSource = typename std::conditional<HAS_B, B, C>::type;
+
+  static constexpr size_t ROWS = RowSource::ROWS;
+  static constexpr size_t COLS = ColSource::COLS;
+  using ValueType = typename RowSource::ValueType;
+
   Gemm operator+(const Gemm & other);
   Gemm operator-(const Gemm & other);
   Gemm operator*(const Gemm & other);
 
-  Gemm operator+(T s);
-  Gemm operator-(T s);
-  Gemm operator*(T s);
+  Gemm operator+(ValueType s);
+  Gemm operator-(ValueType s);
+  Gemm operator*(ValueType s);
 
 private:
-  void eval_to();
+  template <size_t M, size_t N>
+  void eval_load(const Empty &, MatrixView<M, N, ValueType> &);
 
-  size_t m_ = 0;
-  size_t k_ = 0;
-  size_t n_ = 0;
+  template <size_t M, size_t N>
+  static void eval_load(
+    const MatrixView<M, N, ValueType> & c, MatrixView<M, N, ValueType> & target);
 
-  Gemm * a_ = nullptr;
-  Gemm * b_ = nullptr;
-  Gemm * c_ = nullptr;
-  T alpha_ = 0;
-  T beta_ = 0;
+  template <size_t M, size_t N, typename CA, typename CB, typename CC>
+  void eval_load(const Gemm<CA, CB, CC> & c, MatrixView<M, N, ValueType> & target);
 
-  T * target_ = nullptr;
+  template <size_t M, size_t N, typename AA, typename BB>
+  void Gemm<A, B, C>::eval_compute(
+    const AA & a, const BB & b, MatrixView<M, N, ValueType> & target) const;
+
+  void eval_to(ValueType * target);
+
+  A a_;
+  B b_;
+  C c_;
+  ValueType alpha_;
+  ValueType beta_;
 };
 
 }  // namespace vtb
 
+#include "vertebra/gemm.tpp"

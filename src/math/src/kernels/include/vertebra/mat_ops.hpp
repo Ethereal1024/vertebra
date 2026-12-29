@@ -226,4 +226,9 @@ void mat_outer_basic(const T * pa, const T * pb, T * __restrict__ pr)
 }
 
 }  // namespace basic
+
+VTB_MAKE_BASIC(
+  mat_copy, basic::mat_copy_basic, (size_t M, size_t N, typename T), (M, N, T), void,
+  (const T * pa, T * pr), (pa, pr))
+
 }  // namespace vtb

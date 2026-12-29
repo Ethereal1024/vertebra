@@ -1,24 +1,28 @@
 #pragma once
 
 #include <cstddef>
+
+#include "vertebra/vector.hpp"
 #include "vertebra/vector_base.hpp"
 #include "vertebra/vector_view_access.hpp"
 
-namespace vtb {
+namespace vtb
+{
 template <size_t SIZE, typename T>
-class VectorView : public VectorBase<SIZE, T, VectorView<SIZE, T>>,
-                   public VectorViewAccess<SIZE, T> {
-    using Base = VectorBase<SIZE, T, VectorView>;
+class VectorView : public VectorBase<SIZE, T, VectorView<SIZE, T>>, public VectorViewAccess<SIZE, T>
+{
+  using Base = VectorBase<SIZE, T, VectorView>;
 
 public:
-    using Base::data;
+  using Base::data;
 
-    explicit VectorView(T* ptr) : data_ptr_(ptr) {}
-    T* data_impl() { return data_ptr_; }
-    const T* data_impl() const { return data_ptr_; }
+  explicit VectorView(T * ptr) : data_ptr_(ptr) {}
+  VectorView(Vector<SIZE, T> & vec) : data_ptr_(vec.data()) {}
+  T * data_impl() { return data_ptr_; }
+  const T * data_impl() const { return data_ptr_; }
 
 protected:
-    T* data_ptr_;
+  T * data_ptr_;
 };
 
 template <typename T>
