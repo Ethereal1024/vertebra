@@ -26,13 +26,6 @@ Vector<SIZE, T>::Vector(const VectorBase<SIZE, T, Other>& other) {
 }
 
 template <size_t SIZE, typename T>
-template <typename Other>
-Vector<SIZE, T>& Vector<SIZE, T>::operator=(
-    const VectorBase<SIZE, T, Other>& other) {
-    vec_copy<SIZE>(other.data(), data());
-}
-
-template <size_t SIZE, typename T>
 template <typename... Args>
 Vector<SIZE, T>::Vector(T first, Args... rest)
     : Storage(first, rest...) {

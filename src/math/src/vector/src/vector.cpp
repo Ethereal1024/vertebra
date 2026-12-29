@@ -6,3 +6,4 @@
 #include "vertebra/vector_storage.hpp"
 #include "vertebra/vector_view.hpp"
 #include "vertebra/vector_view_access.hpp"
+#include "vertebra/vector_ref.hpp"

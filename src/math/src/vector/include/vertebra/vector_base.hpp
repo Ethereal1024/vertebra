@@ -110,47 +110,50 @@ public:
   std::string to_string(int precision = 6) const;
 
   template <typename Other>
-  VectorBase & operator+=(const VectorBase<SIZE, T, Other> & o);
+  Derived& operator+=(const VectorBase<SIZE, T, Other> & o);
   template <typename Other>
-  VectorBase & operator-=(const VectorBase<SIZE, T, Other> & o);
+  Derived& operator-=(const VectorBase<SIZE, T, Other> & o);
   template <typename Other>
-  VectorBase & operator*=(const VectorBase<SIZE, T, Other> & o);
+  Derived& operator*=(const VectorBase<SIZE, T, Other> & o);
   template <typename Other>
-  VectorBase & operator/=(const VectorBase<SIZE, T, Other> & o);
+  Derived& operator/=(const VectorBase<SIZE, T, Other> & o);
   template <typename Other>
-  VectorBase & operator&=(const VectorBase<SIZE, T, Other> & o);
+  Derived& operator&=(const VectorBase<SIZE, T, Other> & o);
   template <typename Other>
-  VectorBase & operator|=(const VectorBase<SIZE, T, Other> & o);
+  Derived& operator|=(const VectorBase<SIZE, T, Other> & o);
   template <typename Other>
-  VectorBase & operator^=(const VectorBase<SIZE, T, Other> & o);
+  Derived& operator^=(const VectorBase<SIZE, T, Other> & o);
 
-  VectorBase & operator+=(T s);
-  VectorBase & operator-=(T s);
-  VectorBase & operator*=(T s);
-  VectorBase & operator/=(T s);
-  VectorBase & operator&=(T s);
-  VectorBase & operator|=(T s);
-  VectorBase & operator^=(T s);
-
-  template <typename Other>
-  VectorBase & copy_from(const VectorBase<SIZE, T, Other> & o);
-
-  VectorBase & clamp(T lo, T hi);
-  VectorBase & abs_inplace();
-  VectorBase & normalize();
-  VectorBase & max_limit(T hi);
-  VectorBase & min_limit(T lo);
+  Derived& operator+=(T s);
+  Derived& operator-=(T s);
+  Derived& operator*=(T s);
+  Derived& operator/=(T s);
+  Derived& operator&=(T s);
+  Derived& operator|=(T s);
+  Derived& operator^=(T s);
 
   template <typename Other>
-  VectorBase & mix_with(const VectorBase<SIZE, T, Other> & o, T t);
+  Derived& copy_from(const VectorBase<SIZE, T, Other> & o);
+
+  Derived& clamp(T lo, T hi);
+  Derived& abs_inplace();
+  Derived& normalize();
+  Derived& max_limit(T hi);
+  Derived& min_limit(T lo);
+
+  template <typename Other>
+  Derived& mix_with(const VectorBase<SIZE, T, Other> & o, T t);
 
 protected:
   VectorBase() = default;
   VectorBase(const VectorBase &) = default;
   VectorBase(VectorBase &&) = default;
 
-  VectorBase & operator=(const VectorBase &) = default;
-  VectorBase & operator=(VectorBase &&) = default;
+  Derived& operator=(const VectorBase &) = default;
+  Derived& operator=(VectorBase &&) = default;
+
+  template <typename Other>
+  Derived& operator=(const VectorBase<SIZE, T, Other> & o);
 
   ~VectorBase() = default;
 };

@@ -75,6 +75,9 @@ public:
   Gemm operator*(ValueType s);
 
 private:
+  template <typename, typename, typename>
+  friend class Gemm;
+
   template <size_t M, size_t N>
   void eval_load(const Empty &, MatrixView<M, N, ValueType> &);
 
@@ -84,6 +87,20 @@ private:
 
   template <size_t M, size_t N, typename CA, typename CB, typename CC>
   void eval_load(const Gemm<CA, CB, CC> & c, MatrixView<M, N, ValueType> & target);
+
+  template <bool ALLOW_C_ALIAS = true, size_t M, size_t N>
+  bool conflicts_with(const MatrixView<M, N, ValueType> & target) const;
+
+  template <bool ALLOW_C_ALIAS, size_t M, size_t N>
+  static bool conflicts_with(const Empty &, const MatrixView<M, N, ValueType> & target);
+
+  template <bool ALLOW_C_ALIAS, size_t M, size_t N, size_t R, size_t S>
+  static bool conflicts_with(
+    const MatrixView<R, S, ValueType> & mat, const MatrixView<M, N, ValueType> & target);
+
+  template <bool ALLOW_C_ALIAS, size_t M, size_t N, typename CA, typename CB, typename CC>
+  static bool conflicts_with(
+    const Gemm<CA, CB, CC> & expr, const MatrixView<M, N, ValueType> & target);
 
   template <size_t M, size_t N, typename AA, typename BB>
   void Gemm<A, B, C>::eval_compute(

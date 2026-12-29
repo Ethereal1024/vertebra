@@ -4,6 +4,7 @@
 
 #include "vertebra/vector.hpp"
 #include "vertebra/vector_base.hpp"
+#include "vertebra/vector_ref.hpp"
 #include "vertebra/vector_view_access.hpp"
 
 namespace vtb
@@ -20,6 +21,7 @@ public:
   VectorView(Vector<SIZE, T> & vec) : data_ptr_(vec.data()) {}
   T * data_impl() { return data_ptr_; }
   const T * data_impl() const { return data_ptr_; }
+  VectorRef<SIZE, T> operator*() { return VectorRef<SIZE, T>(data_); }
 
 protected:
   T * data_ptr_;
