@@ -24,7 +24,7 @@ public:
   VectorView(Vector<SIZE, T> & vec) : data_ptr_(vec.data()) {}
   T * data_impl() { return data_ptr_; }
   const T * data_impl() const { return data_ptr_; }
-  VectorRef<SIZE, T> operator*() { return VectorRef<SIZE, T>(data_); }
+  VectorRef<SIZE, T> operator*() { return VectorRef<SIZE, T>(data_ptr_); }
 
 protected:
   T * data_ptr_;

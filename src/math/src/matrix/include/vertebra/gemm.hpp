@@ -11,43 +11,6 @@ class Empty
 template <size_t M, size_t N, typename T>
 class MatrixView;
 
-template <typename Expr>
-class GemmCptOpr;
-
-template <size_t M, size_t N, typename T>
-class GemmCptOpr<MatrixView<M, N, T>>
-{
-  using Expr = MatrixView<M, N, T>;
-  using T = typename Expr::ValueType;
-  static constexpr size_t ROWS = Expr::ROWS;
-  static constexpr size_t COLS = Expr::COLS;
-
-public:
-  explicit GemmCptOpr(const Expr & expr) : view_(expr) {}
-  const T * data() const { return view_.data(); }
-  bool is_row_major() const { return view_.is_row_major(); }
-
-private:
-  MatrixView<M, N, T> view_;
-};
-
-template <typename A, typename B, typename C>
-class GemmCptOpr<Gemm<A, B, C>>
-{
-  using Expr = Gemm<A, B, C>;
-  using T = typename Expr::ValueType;
-  static constexpr size_t ROWS = Expr::ROWS;
-  static constexpr size_t COLS = Expr::COLS;
-
-public:
-  explicit GemmCptOpr(const Expr & expr) { expr.eval_to(buffer_mat_); }
-  const T * data() const { return buffer_mat_.data(); }
-  bool is_row_major() const { return view_.is_row_major(); }
-
-private:
-  Matrix<Expr::ROWS, Expr::COLS, T> buffer_mat_;
-};
-
 template <typename A, typename B = Empty, typename C = Empty>
 class Gemm
 {
@@ -103,8 +66,7 @@ private:
     const Gemm<CA, CB, CC> & expr, const MatrixView<M, N, ValueType> & target);
 
   template <size_t M, size_t N, typename AA, typename BB>
-  void Gemm<A, B, C>::eval_compute(
-    const AA & a, const BB & b, MatrixView<M, N, ValueType> & target) const;
+  void eval_compute(const AA & a, const BB & b, MatrixView<M, N, ValueType> & target) const;
 
   void eval_to(ValueType * target);
 
@@ -113,6 +75,42 @@ private:
   C c_;
   ValueType alpha_;
   ValueType beta_;
+};
+
+template <typename Expr>
+class GemmCptOpr;
+
+template <size_t M, size_t N, typename T>
+class GemmCptOpr<MatrixView<M, N, T>>
+{
+  using Expr = MatrixView<M, N, T>;
+  static constexpr size_t ROWS = Expr::ROWS;
+  static constexpr size_t COLS = Expr::COLS;
+
+public:
+  explicit GemmCptOpr(const Expr & expr) : view_(expr) {}
+  const T * data() const { return view_.data(); }
+  bool is_row_major() const { return view_.is_row_major(); }
+
+private:
+  MatrixView<M, N, T> view_;
+};
+
+template <typename A, typename B, typename C>
+class GemmCptOpr<Gemm<A, B, C>>
+{
+  using Expr = Gemm<A, B, C>;
+  using T = typename Expr::ValueType;
+  static constexpr size_t ROWS = Expr::ROWS;
+  static constexpr size_t COLS = Expr::COLS;
+
+public:
+  explicit GemmCptOpr(const Expr & expr) { expr.eval_to(buffer_mat_); }
+  const T * data() const { return buffer_mat_.data(); }
+  bool is_row_major() const { return buffer_mat_.is_row_major(); }
+
+private:
+  Matrix<Expr::ROWS, Expr::COLS, T> buffer_mat_;
 };
 
 }  // namespace vtb

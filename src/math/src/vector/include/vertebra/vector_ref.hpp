@@ -1,11 +1,15 @@
 #pragma once
 
 #include "vertebra/vector_base.hpp"
+#include "vertebra/vector_view.hpp"
+
+namespace vtb
+{
 
 template <size_t SIZE, typename T>
 class VectorRef : public VectorBase<SIZE, T, VectorRef<SIZE, T>>
 {
-  using Base = VectorBase<SIZE, T, VectorView>;
+  using Base = VectorBase<SIZE, T, VectorRef<SIZE, T>>;
 
 public:
   using Base::operator=;
@@ -23,3 +27,5 @@ public:
 private:
   T * data_;
 };
+
+}  // namespace vtb

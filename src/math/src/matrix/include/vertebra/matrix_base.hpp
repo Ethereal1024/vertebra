@@ -1,44 +1,49 @@
 #pragma once
 
 #include <cstddef>
+#include <string>
 
 #include "vertebra/data_access.hpp"
 
 namespace vtb
 {
+template <size_t M, size_t N, typename T>
+class Matrix;
 
 template <size_t M, size_t N, typename T, typename Derived>
 class MatrixBase : public DataAccess<T, Derived>
 {
+  using Access = DataAccess<T, Derived>;
+
 public:
-  using DataAccess::data;
-  using DataAccess::derived;
+  using Access::data;
+  using Access::derived;
 
   static constexpr size_t ROWS = M;
   static constexpr size_t COLS = N;
 
   template <typename Lhs, typename Rhs, typename F>
   static Matrix<M, N, T> apply_element_wise(
-    const VectorBase<SIZE, T, Lhs> & a, const VectorBase<SIZE, T, Rhs> & b, F fn);
+    const MatrixBase<M, N, T, Lhs> & a, const MatrixBase<M, N, T, Rhs> & b, F fn);
   template <typename F>
-  static Matrix<M, N, T> apply_element_wise(const VectorBase & a, T s, F fn);
+  static Matrix<M, N, T> apply_element_wise(const MatrixBase & a, T s, F fn);
   template <typename F>
-  static Matrix<M, N, T> apply_element_wise(const VectorBase & a, F fn);
+  static Matrix<M, N, T> apply_element_wise(const MatrixBase & a, F fn);
 
   template <typename Other>
-  Matrix<M, N, T> operator+(const VectorBase<SIZE, T, Other> & o) const;
+  Matrix<M, N, T> operator+(const MatrixBase<M, N, T, Other> & o) const;
   template <typename Other>
-  Matrix<M, N, T> operator-(const VectorBase<SIZE, T, Other> & o) const;
+  Matrix<M, N, T> operator-(const MatrixBase<M, N, T, Other> & o) const;
   template <typename Other>
-  Matrix<M, N, T> operator*(const VectorBase<SIZE, T, Other> & o) const;
+  Matrix<M, N, T> operator*(const MatrixBase<M, N, T, Other> & o) const;
   template <typename Other>
-  Matrix<M, N, T> operator/(const VectorBase<SIZE, T, Other> & o) const;
+  Matrix<M, N, T> operator/(const MatrixBase<M, N, T, Other> & o) const;
   template <typename Other>
-  Matrix<M, N, T> operator&(const VectorBase<SIZE, T, Other> & o) const;
+  Matrix<M, N, T> operator&(const MatrixBase<M, N, T, Other> & o) const;
   template <typename Other>
-  Matrix<M, N, T> operator|(const VectorBase<SIZE, T, Other> & o) const;
+  Matrix<M, N, T> operator|(const MatrixBase<M, N, T, Other> & o) const;
   template <typename Other>
-  Matrix<M, N, T> operator^(const VectorBase<SIZE, T, Other> & o) const;
+  Matrix<M, N, T> operator^(const MatrixBase<M, N, T, Other> & o) const;
 
   Matrix<M, N, T> operator+(T s) const;
   Matrix<M, N, T> operator-(T s) const;
@@ -55,7 +60,7 @@ public:
   Matrix<M, N, T> min_limited(T lo) const;
 
   template <typename Other>
-  Matrix<M, N, T> lerped_with(const VectorBase<SIZE, T, Other> & o, T t) const;
+  Matrix<M, N, T> lerped_with(const MatrixBase<M, N, T, Other> & o, T t) const;
 
   T sum() const;
   T max_element() const;
@@ -65,76 +70,76 @@ public:
   T norm() const;
 
   template <typename Lhs, typename Rhs>
-  static T dot(const VectorBase<SIZE, T, Lhs> & a, const VectorBase<SIZE, T, Rhs> & b);
+  static T dot(const MatrixBase<M, N, T, Lhs> & a, const MatrixBase<M, N, T, Rhs> & b);
   template <typename Lhs, typename Rhs>
-  static T distance(const VectorBase<SIZE, T, Lhs> & a, const VectorBase<SIZE, T, Rhs> & b);
+  static T distance(const MatrixBase<M, N, T, Lhs> & a, const MatrixBase<M, N, T, Rhs> & b);
   template <typename Lhs, typename Rhs>
-  static T angle(const VectorBase<SIZE, T, Lhs> & a, const VectorBase<SIZE, T, Rhs> & b);
+  static T angle(const MatrixBase<M, N, T, Lhs> & a, const MatrixBase<M, N, T, Rhs> & b);
   template <typename Lhs, typename Rhs>
-  static bool equal(const VectorBase<SIZE, T, Lhs> & a, const VectorBase<SIZE, T, Rhs> & b);
+  static bool equal(const MatrixBase<M, N, T, Lhs> & a, const MatrixBase<M, N, T, Rhs> & b);
   template <typename Lhs, typename Rhs>
   static Matrix<M, N, T> lerp(
-    const VectorBase<SIZE, T, Lhs> & a, const VectorBase<SIZE, T, Rhs> & b, T t);
+    const MatrixBase<M, N, T, Lhs> & a, const MatrixBase<M, N, T, Rhs> & b, T t);
   template <typename Lhs, typename Rhs>
   static Matrix<M, N, T> project(
-    const VectorBase<SIZE, T, Lhs> & a, const VectorBase<SIZE, T, Rhs> & b);
+    const MatrixBase<M, N, T, Lhs> & a, const MatrixBase<M, N, T, Rhs> & b);
   template <typename Lhs, typename Rhs>
-  static void copy(const VectorBase<SIZE, T, Lhs> & a, VectorBase<SIZE, T, Rhs> & b);
+  static void copy(const MatrixBase<M, N, T, Lhs> & a, MatrixBase<M, N, T, Rhs> & b);
   template <typename Other>
-  static Matrix<M, N, T> copy_from(const VectorBase<SIZE, T, Other> & o);
+  static Matrix<M, N, T> copy_from(const MatrixBase<M, N, T, Other> & o);
 
   template <typename Other>
-  T dot(const VectorBase<SIZE, T, Other> & o) const;
+  T dot(const MatrixBase<M, N, T, Other> & o) const;
   template <typename Other>
-  T distance_to(const VectorBase<SIZE, T, Other> & o) const;
+  T distance_to(const MatrixBase<M, N, T, Other> & o) const;
   template <typename Other>
-  T angle_with(const VectorBase<SIZE, T, Other> & o) const;
+  T angle_with(const MatrixBase<M, N, T, Other> & o) const;
   template <typename Other>
-  Matrix<M, N, T> lerp_with(const VectorBase<SIZE, T, Other> & o, T t) const;
+  Matrix<M, N, T> lerp_with(const MatrixBase<M, N, T, Other> & o, T t) const;
   template <typename Other>
-  Matrix<M, N, T> project_to(const VectorBase<SIZE, T, Other> & o) const;
+  Matrix<M, N, T> project_to(const MatrixBase<M, N, T, Other> & o) const;
 
   template <typename Other>
-  bool equal_to(const VectorBase<SIZE, T, Other> & o) const;
+  bool equal_to(const MatrixBase<M, N, T, Other> & o) const;
   template <typename Other>
-  bool operator==(const VectorBase<SIZE, T, Other> & o) const;
+  bool operator==(const MatrixBase<M, N, T, Other> & o) const;
 
   std::string to_string(int precision = 6) const;
 
   template <typename Other>
-  VectorBase & operator+=(const VectorBase<SIZE, T, Other> & o);
+  Derived & operator+=(const MatrixBase<M, N, T, Other> & o);
   template <typename Other>
-  VectorBase & operator-=(const VectorBase<SIZE, T, Other> & o);
+  Derived & operator-=(const MatrixBase<M, N, T, Other> & o);
   template <typename Other>
-  VectorBase & operator*=(const VectorBase<SIZE, T, Other> & o);
+  Derived & operator*=(const MatrixBase<M, N, T, Other> & o);
   template <typename Other>
-  VectorBase & operator/=(const VectorBase<SIZE, T, Other> & o);
+  Derived & operator/=(const MatrixBase<M, N, T, Other> & o);
   template <typename Other>
-  VectorBase & operator&=(const VectorBase<SIZE, T, Other> & o);
+  Derived & operator&=(const MatrixBase<M, N, T, Other> & o);
   template <typename Other>
-  VectorBase & operator|=(const VectorBase<SIZE, T, Other> & o);
+  Derived & operator|=(const MatrixBase<M, N, T, Other> & o);
   template <typename Other>
-  VectorBase & operator^=(const VectorBase<SIZE, T, Other> & o);
+  Derived & operator^=(const MatrixBase<M, N, T, Other> & o);
 
-  VectorBase & operator+=(T s);
-  VectorBase & operator-=(T s);
-  VectorBase & operator*=(T s);
-  VectorBase & operator/=(T s);
-  VectorBase & operator&=(T s);
-  VectorBase & operator|=(T s);
-  VectorBase & operator^=(T s);
-
-  template <typename Other>
-  VectorBase & copy_from(const VectorBase<SIZE, T, Other> & o);
-
-  VectorBase & clamp(T lo, T hi);
-  VectorBase & abs_inplace();
-  VectorBase & normalize();
-  VectorBase & max_limit(T hi);
-  VectorBase & min_limit(T lo);
+  Derived & operator+=(T s);
+  Derived & operator-=(T s);
+  Derived & operator*=(T s);
+  Derived & operator/=(T s);
+  Derived & operator&=(T s);
+  Derived & operator|=(T s);
+  Derived & operator^=(T s);
 
   template <typename Other>
-  VectorBase & mix_with(const VectorBase<SIZE, T, Other> & o, T t);
+  Derived & copy_from(const MatrixBase<M, N, T, Other> & o);
+
+  Derived & clamp(T lo, T hi);
+  Derived & abs_inplace();
+  Derived & normalize();
+  Derived & max_limit(T hi);
+  Derived & min_limit(T lo);
+
+  template <typename Other>
+  Derived & mix_with(const MatrixBase<M, N, T, Other> & o, T t);
 
 protected:
   bool row_major_ = true;

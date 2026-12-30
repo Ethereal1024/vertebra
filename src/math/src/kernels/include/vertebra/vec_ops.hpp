@@ -3,8 +3,8 @@
 #include <algorithm>
 #include <cstddef>
 
-#include "vertebra/scalar_ops.hpp"
 #include "vertebra/overridable.hpp"
+#include "vertebra/scalar_ops.hpp"
 
 namespace vtb
 {
@@ -81,6 +81,12 @@ VTB_VEC_BROADCAST_OPT(vec_or_basic, |)
 VTB_VEC_BROADCAST_OPT(vec_xor_basic, ^)
 
 #undef VTB_VEC_BROADCAST_OPT
+
+template <size_t SIZE, typename T>
+void vec_negate_basic(const T * pa, T * pr)
+{
+  apply_element_wise<SIZE, T>(pa, pr, [](T p) { return -p; });
+}
 
 template <size_t SIZE, typename T>
 T vec_sum_basic(const T * pa)
@@ -319,6 +325,10 @@ VTB_MAKE_BASIC_VEC_A(vec_norm, basic::vec_norm_basic)
 VTB_MAKE_BASIC(
   vec_abs, basic::vec_abs_basic, (size_t SIZE, typename T), (SIZE, T), void, (const T * pa, T * pr),
   (pa, pr))
+
+VTB_MAKE_BASIC(
+  vec_negate, basic::vec_negate_basic, (size_t SIZE, typename T), (SIZE, T), void,
+  (const T * pa, T * pr), (pa, pr))
 
 VTB_MAKE_BASIC(
   vec_clamp, basic::vec_clamp_basic, (size_t SIZE, typename T), (SIZE, T), void,

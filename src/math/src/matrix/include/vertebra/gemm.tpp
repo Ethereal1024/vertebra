@@ -47,8 +47,10 @@ void Gemm<A, B, C>::eval_load(
   const MatrixView<M, N, ValueType> & c, MatrixView<M, N, ValueType> & target)
 {
   if (c != target) {
-    if (c.same_mem_with(target)) target = c;
-    else *target = c;
+    if (c.same_mem_with(target))
+      target = c;
+    else
+      *target = c;
   }
 }
 
@@ -67,9 +69,9 @@ void Gemm<A, B, C>::eval_compute(
   GemmCptOpr<BB> opr_b(b);
   GemmCptOpr<AA> opr_a(a);
 
-  mat_gemm<ROWS, COLS, AA::COLS, ValueType>(
-    opr_a.data(), opr_b.data(), target.data(), alpha_, HAS_C ? beta_ : ValueType(0),
-    opr_a.is_row_major(), opr_b.is_row_major());
+  // mat_gemm<ROWS, COLS, AA::COLS, ValueType>(
+  //   opr_a.data(), opr_b.data(), target.data(), alpha_, HAS_C ? beta_ : ValueType(0),
+  //   opr_a.is_row_major(), opr_b.is_row_major());
 }
 
 template <typename A, typename B, typename C>

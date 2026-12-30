@@ -168,6 +168,14 @@ Vector<SIZE, T> VectorBase<SIZE, T, Derived>::operator^(T s) const
 }
 
 template <size_t SIZE, typename T, typename Derived>
+Vector<SIZE, T> VectorBase<SIZE, T, Derived>::operator-() const
+{
+  Vector<SIZE, T> v;
+  vec_negate<SIZE>(data(), v.data());
+  return v;
+}
+
+template <size_t SIZE, typename T, typename Derived>
 Vector<SIZE, T> VectorBase<SIZE, T, Derived>::abs() const
 {
   Vector<SIZE, T> v;
