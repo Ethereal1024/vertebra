@@ -6,7 +6,7 @@ namespace vtb
 {
 
 template <typename Derived>
-class MatExprBase : public CrtpBase<Derived>
+class MatExprBase : public CrtpBase<Derived, MatExprBase<Derived>>
 {};
 
 }  // namespace vtb

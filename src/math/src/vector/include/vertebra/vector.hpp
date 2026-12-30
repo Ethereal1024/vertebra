@@ -10,15 +10,14 @@ namespace vtb
 template <size_t SIZE, typename T>
 class Vector : public VectorBase<SIZE, T, Vector<SIZE, T>>, public VectorStorage<SIZE, T>
 {
+  friend class DataAccess<T, Vector>;
+
   using Base = VectorBase<SIZE, T, Vector>;
   using Storage = VectorStorage<SIZE, T>;
 
 public:
   using Base::data;
   using Base::operator=;
-
-  T * data_impl();
-  const T * data_impl() const;
 
   Vector() = default;
   Vector(const T * data_ptr);
@@ -38,6 +37,9 @@ public:
   static Vector unit();
 
 protected:
+  T * data_impl();
+  const T * data_impl() const;
+
   using Storage::data_mem_;
 };
 

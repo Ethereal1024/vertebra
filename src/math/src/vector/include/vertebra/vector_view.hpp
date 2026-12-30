@@ -12,6 +12,8 @@ namespace vtb
 template <size_t SIZE, typename T>
 class VectorView : public VectorBase<SIZE, T, VectorView<SIZE, T>>, public VectorViewAccess<SIZE, T>
 {
+  friend class DataAccess<T, Vector>;
+
   using Base = VectorBase<SIZE, T, VectorView>;
 
 public:
@@ -22,11 +24,12 @@ public:
 
   explicit VectorView(T * ptr) : data_ptr_(ptr) {}
   VectorView(Vector<SIZE, T> & vec) : data_ptr_(vec.data()) {}
-  T * data_impl() { return data_ptr_; }
-  const T * data_impl() const { return data_ptr_; }
   VectorRef<SIZE, T> operator*() { return VectorRef<SIZE, T>(data_ptr_); }
 
 protected:
+  T * data_impl() { return data_ptr_; }
+  const T * data_impl() const { return data_ptr_; }
+
   T * data_ptr_;
 };
 

@@ -1,3 +1,6 @@
-#include "vertebra/matrix_base.hpp"
 #include "vertebra/gemm.hpp"
+#include "vertebra/mat_binary_expr.hpp"
+#include "vertebra/mat_binary_op.hpp"
 #include "vertebra/mat_expr_base.hpp"
+#include "vertebra/matrix_view.hpp"
+#include "vertebra/matrix_base.hpp"
