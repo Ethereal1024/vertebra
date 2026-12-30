@@ -12,7 +12,7 @@ namespace vtb
 template <size_t SIZE, typename T>
 class VectorView : public VectorBase<SIZE, T, VectorView<SIZE, T>>, public VectorViewAccess<SIZE, T>
 {
-  friend class DataAccess<T, Vector>;
+  friend class DataAccess<T, VectorView>;
 
   using Base = VectorBase<SIZE, T, VectorView>;
 
